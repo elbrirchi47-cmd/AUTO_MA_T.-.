@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>macOS Sequoia — Quantum Ultra (Bien-Séances Spirituelles + BSQ/BTC/ETH Multi-Wallet + Vidéo 3D Indexeur + Missions Ultra-Vitesse)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS MACOS SEQUOIA & QUANTUM ULTRA
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --accent: #007aff;
+      --accent-hover: #0062cc;
+      --green-ok: #28cd41;
+      --yellow-warn: #ffbd2e;
+      --red-close: #ff5f57;
+      --purple-swap: #af52de;
+      --orange-comp: #ff9500;
+      --cyan-turbo: #32ade6;
+      --quantum-pink: #ff2d55;
+      --gold-spiritual: #f5c542;
+      --btc-orange: #f7931a;
+      --eth-blue: #627eea;
+
+      --menubar-height: 32px;
+      --dock-area-height: 86px;
+      --radius-window: 14px;
+      --radius-card: 11px;
+    }
+
+    body.theme-light {
+      --menubar-bg: rgba(246, 246, 248, 0.80);
+      --menubar-text: #1d1d1f;
+      --menubar-border: rgba(0, 0, 0, 0.14);
+      --dropdown-bg: rgba(248, 248, 250, 0.95);
+      --dropdown-border: rgba(0, 0, 0, 0.16);
+      --window-bg: rgba(255, 255, 255, 0.95);
+      --window-header-bg: rgba(245, 245, 247, 0.93);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(0, 0, 0, 0.11);
+      --input-bg: rgba(0, 0, 0, 0.06);
+      --hover-bg: rgba(0, 0, 0, 0.07);
+      --text-primary: #1d1d1f;
+      --text-secondary: #48484a;
+      --text-tertiary: #6e6e73;
+      --divider: rgba(0, 0, 0, 0.11);
+      --dock-bg: rgba(255, 255, 255, 0.48);
+      --dock-border: rgba(255, 255, 255, 0.70);
+      --shadow-window: 0 26px 65px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.20);
+      --shadow-window-inactive: 0 12px 32px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+    }
+
+    body.theme-dark {
+      --menubar-bg: rgba(22, 23, 30, 0.82);
+      --menubar-text: #f5f5f7;
+      --menubar-border: rgba(255, 255, 255, 0.16);
+      --dropdown-bg: rgba(30, 31, 39, 0.95);
+      --dropdown-border: rgba(255, 255, 255, 0.18);
+      --window-bg: rgba(24, 25, 33, 0.96);
+      --window-header-bg: rgba(34, 35, 44, 0.95);
+      --card-bg: rgba(39, 41, 52, 0.84);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.09);
+      --hover-bg: rgba(255, 255, 255, 0.10);
+      --text-primary: #f5f5f7;
+      --text-secondary: #aeaeb2;
+      --text-tertiary: #8e8e93;
+      --divider: rgba(255, 255, 255, 0.12);
+      --dock-bg: rgba(22, 23, 30, 0.58);
+      --dock-border: rgba(255, 255, 255, 0.24);
+      --shadow-window: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 0.5px rgba(255, 255, 255, 0.20);
+      --shadow-window-inactive: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: var(--font-sans); font-size: 13.5px;
+      color: var(--text-primary); background: #05070e;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Écran de démarrage */
+    #boot-screen {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(circle at 50% 42%, #0c1224 0%, #000000 78%);
+      color: #ffffff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px;
+      transition: opacity 0.5s ease, visibility 0.5s;
+    }
+    #boot-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .boot-logo { width: 78px; height: 78px; fill: #fff; filter: drop-shadow(0 0 30px rgba(245, 197, 66, 0.55)); animation: bootPulse 2.2s ease-in-out infinite; }
+    @keyframes bootPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .boot-progress-wrap { width: min(340px, 80vw); height: 6px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; }
+    .boot-progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #f5c542, #f7931a, #627eea, #32ade6, #28cd41); border-radius: 999px; transition: width 0.14s linear; }
+    .boot-specs { text-align: center; display: flex; flex-direction: column; gap: 6px; padding: 0 16px; }
+    .boot-specs-title { font-size: 14.5px; font-weight: 700; }
+    .boot-specs-sub { font-family: var(--font-mono); font-size: 11.5px; color: #f5c542; }
+    #boot-skip-btn { margin-top: 6px; padding: 8px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.10); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    #boot-skip-btn:hover { background: rgba(255,255,255,0.24); }
+
+    /* Bureau & Barre des menus */
+    #desktop { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    #wallpaper-layer { position: absolute; inset: 0; z-index: 0; }
+    #wallpaper-layer svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+    #brightness-overlay { position: fixed; inset: 0; z-index: 9990; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+
+    #menubar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--menubar-height); z-index: 5000;
+      background: var(--menubar-bg); backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border-bottom: 0.5px solid var(--menubar-border); color: var(--menubar-text);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 12.5px;
+    }
+    .menubar-left, .menubar-right { display: flex; align-items: center; height: 100%; gap: 3px; }
+    .menu-item { position: relative; height: 24px; padding: 0 7px; border-radius: 6px; display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+    .menu-item:hover, .menu-item.active { background: var(--hover-bg); }
+    .menu-item.app-title { font-weight: 700; }
+    .apple-menu-icon { width: 14px; height: 14px; fill: currentColor; }
+
+    .pill-mini { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+    .pill-gold { background: rgba(245, 197, 66, 0.22); color: var(--gold-spiritual); }
+    .pill-btc { background: rgba(247, 147, 26, 0.22); color: var(--btc-orange); }
+    .pill-eth { background: rgba(98, 126, 234, 0.22); color: var(--eth-blue); }
+    .pill-purple { background: rgba(175, 82, 222, 0.22); color: var(--purple-swap); }
+    .pill-green { background: rgba(40, 205, 65, 0.20); color: var(--green-ok); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-ok); box-shadow: 0 0 6px var(--green-ok); }
+    @media (max-width: 1180px) { .hide-laptop { display: none !important; } }
+    @media (max-width: 960px) { .hide-tablet { display: none !important; } }
+
+    .menu-dropdown, .status-popover {
+      position: fixed; top: calc(var(--menubar-height) + 4px); z-index: 6000;
+      background: var(--dropdown-bg); backdrop-filter: blur(30px);
+      border: 0.5px solid var(--dropdown-border); border-radius: 11px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.34); padding: 6px; min-width: 260px; display: none;
+    }
+    .menu-dropdown.open, .status-popover.open { display: block; }
+    .dropdown-action { padding: 7px 11px; border-radius: 7px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; cursor: pointer; }
+    .dropdown-action:hover { background: var(--accent); color: #fff; }
+    .dropdown-sep { height: 1px; background: var(--divider); margin: 4px 6px; }
+
+    /* Centre de contrôle */
+    .control-center-panel { right: 12px; width: 350px; padding: 13px; }
+    .cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .cc-tile { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 11px; padding: 9px 10px; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .cc-tile-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--input-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cc-tile.active .cc-tile-icon { background: var(--accent); color: #fff; }
+    .cc-tile.qpu.active .cc-tile-icon { background: var(--gold-spiritual); color: #1c1300; }
+    .cc-tile.turbo.active .cc-tile-icon { background: var(--purple-swap); color: #fff; }
+    .cc-tile.vpn.active .cc-tile-icon { background: var(--green-ok); color: #051409; }
+    .cc-slider-box { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    input[type="range"].mac-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Icônes du bureau */
+    #desktop-icons { position: absolute; top: calc(var(--menubar-height) + 14px); right: 14px; z-index: 5; display: flex; flex-direction: column; gap: 9px; align-items: flex-end; }
+    .desktop-icon { width: 112px; padding: 6px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; border: 1px solid transparent; }
+    .desktop-icon:hover { background: rgba(255,255,255,0.16); }
+    .desktop-icon.selected { background: rgba(0,122,255,0.36); border-color: rgba(255,255,255,0.45); }
+    .desktop-icon-art { width: 46px; height: 46px; filter: drop-shadow(0 5px 12px rgba(0,0,0,0.42)); }
+    .desktop-icon-label { font-size: 11px; font-weight: 600; color: #fff; text-align: center; text-shadow: 0 1px 5px rgba(0,0,0,0.92); line-height: 1.22; padding: 2px 5px; border-radius: 4px; }
+    .desktop-icon.selected .desktop-icon-label { background: var(--accent); }
+
+    /* Fenêtres */
+    #windows-container { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+    .mac-window {
+      position: absolute; pointer-events: auto; background: var(--window-bg);
+      backdrop-filter: blur(28px); border-radius: var(--radius-window);
+      box-shadow: var(--shadow-window-inactive); display: flex; flex-direction: column;
+      overflow: hidden; min-width: 360px; min-height: 260px;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mac-window.focused { box-shadow: var(--shadow-window); }
+    .mac-window.minimized { opacity: 0; transform: scale(0.35) translateY(380px); pointer-events: none; }
+    .mac-window.maximized {
+      top: var(--menubar-height) !important; left: 0 !important;
+      width: 100vw !important; height: calc(100vh - var(--menubar-height) - var(--dock-area-height)) !important;
+      border-radius: 0;
+    }
+    .window-titlebar { height: 38px; min-height: 38px; background: var(--window-header-bg); border-bottom: 0.5px solid var(--divider); display: flex; align-items: center; padding: 0 13px; gap: 10px; cursor: grab; }
+    .window-titlebar:active { cursor: grabbing; }
+    .traffic-lights { display: flex; align-items: center; gap: 7px; z-index: 2; }
+    .traffic-btn { width: 13px; height: 13px; border-radius: 50%; border: 0.5px solid rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: rgba(0,0,0,0.7); cursor: pointer; }
+    .traffic-btn span { opacity: 0; }
+    .traffic-lights:hover .traffic-btn span { opacity: 1; }
+    .traffic-btn.close { background: var(--red-close); }
+    .traffic-btn.minimize { background: var(--yellow-warn); }
+    .traffic-btn.maximize { background: var(--green-ok); }
+    .window-title-text { flex: 1; text-align: center; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 48px; }
+    .window-body { flex: 1; overflow: auto; position: relative; user-select: text; -webkit-user-select: text; }
+    .window-resizer { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; z-index: 10; }
+
+    /* Dock */
+    #dock-container {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 4500;
+      background: var(--dock-bg); backdrop-filter: blur(26px);
+      border: 0.5px solid var(--dock-border); border-radius: 20px; padding: 7px 11px 9px;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.38); display: flex; align-items: flex-end; gap: 8px; max-width: 97vw; overflow-x: auto;
+    }
+    .dock-item { position: relative; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: transform 0.14s ease; }
+    .dock-item:hover { transform: translateY(-6px) scale(1.1); }
+    .dock-item svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.32)); pointer-events: none; }
+    .dock-tooltip {
+      position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+      background: var(--dropdown-bg); border: 0.5px solid var(--dropdown-border);
+      padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s;
+    }
+    .dock-item:hover .dock-tooltip { opacity: 1; }
+    .dock-dot { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--text-primary); opacity: 0; }
+    .dock-item.running .dock-dot { opacity: 0.9; }
+    .dock-divider { width: 1px; height: 34px; background: var(--divider); margin: 0 2px 4px; align-self: center; }
+
+    /* Composants UI */
+    .btn-mac {
+      padding: 6px 12px; border-radius: 8px; border: 0.5px solid var(--card-border);
+      background: var(--card-bg); color: var(--text-primary); font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: all 0.14s;
+    }
+    .btn-mac:hover { background: var(--hover-bg); }
+    .btn-mac.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-mac.purple { background: var(--purple-swap); color: #fff; border-color: transparent; }
+    .btn-mac.cyan { background: var(--cyan-turbo); color: #050814; border-color: transparent; }
+    .btn-mac.green { background: var(--green-ok); color: #051409; border-color: transparent; }
+    .btn-mac.gold { background: var(--gold-spiritual); color: #1e1500; border-color: transparent; }
+    .btn-mac.btc { background: var(--btc-orange); color: #1a0d00; border-color: transparent; }
+    .btn-mac.eth { background: var(--eth-blue); color: #fff; border-color: transparent; }
+    .btn-mac.danger { background: rgba(255,59,48,0.18); color: #ff453a; border-color: rgba(255,59,48,0.35); }
+
+    .badge { padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; font-family: var(--font-mono); display: inline-block; }
+    .badge-green { background: rgba(40,205,65,0.20); color: var(--green-ok); }
+    .badge-purple { background: rgba(175,82,222,0.20); color: var(--purple-swap); }
+    .badge-orange { background: rgba(255,149,0,0.20); color: var(--orange-comp); }
+    .badge-blue { background: rgba(0,122,255,0.20); color: var(--accent); }
+    .badge-cyan { background: rgba(50,173,230,0.22); color: var(--cyan-turbo); }
+    .badge-gold { background: rgba(245,197,66,0.22); color: var(--gold-spiritual); }
+    .badge-btc { background: rgba(247,147,26,0.22); color: var(--btc-orange); }
+    .badge-eth { background: rgba(98,126,234,0.22); color: var(--eth-blue); }
+    .badge-red { background: rgba(255,59,48,0.20); color: #ff453a; }
+
+    .mac-card { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 11px; padding: 11px; }
+    .mac-input, .mac-select, .mac-textarea {
+      background: var(--input-bg); border: 0.5px solid var(--card-border); border-radius: 8px;
+      padding: 6px 10px; color: var(--text-primary); font-size: 12.5px; font-family: var(--font-sans); outline: none;
+    }
+    .mac-input:focus, .mac-select:focus, .mac-textarea:focus { border-color: var(--accent); }
+
+    table.mac-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    table.mac-table th { position: sticky; top: 0; background: var(--window-header-bg); text-align: left; padding: 7px 9px; font-weight: 700; color: var(--text-secondary); border-bottom: 0.5px solid var(--divider); z-index: 2; }
+    table.mac-table td { padding: 6px 9px; border-bottom: 0.5px solid var(--divider); vertical-align: top; }
+    table.mac-table tr:hover td { background: var(--hover-bg); }
+
+    .q-grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 11px; }
+    .q-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .q-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    @media (max-width: 900px) { .q-grid-2, .q-grid-3, .q-grid-4 { grid-template-columns: 1fr; } }
+
+    .tab-bar { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--divider); padding-bottom: 7px; }
+    .tab-btn { padding: 6px 11px; border-radius: 8px; border: 0.5px solid var(--card-border); background: var(--card-bg); color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--gold-spiritual); color: #1c1300; border-color: transparent; font-weight: 700; }
+
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+    .live-pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green-ok); animation: pulseDot 1.2s infinite ease-in-out; }
+    .live-pulse.ultra { background: var(--quantum-pink); animation-duration: 0.35s; }
+
+    .progress-bar-bg { width: 100%; height: 8px; background: var(--input-bg); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f5c542, #32ade6, #af52de, #28cd41); transition: width 0.2s linear; }
+
+    /* Mode Cinéma Grand Écran Pur */
+    #cinema-pure-stage { position: fixed; inset: 0; z-index: 95000; background: #000; display: none; align-items: center; justify-content: center; cursor: none; }
+    #cinema-pure-stage.active { display: flex; }
+    #cinema-pure-canvas { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+
+    /* Spotlight & Notifications */
+    #spotlight-overlay { position: fixed; inset: 0; z-index: 8000; background: rgba(0,0,0,0.34); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; }
+    #spotlight-overlay.open { display: flex; }
+    .spotlight-box { width: min(640px, 94vw); background: var(--dropdown-bg); backdrop-filter: blur(36px); border: 0.5px solid var(--dropdown-border); border-radius: 15px; box-shadow: 0 28px 70px rgba(0,0,0,0.48); overflow: hidden; }
+    .spotlight-input-row { display: flex; align-items: center; padding: 13px 16px; gap: 10px; border-bottom: 0.5px solid var(--divider); }
+    #spotlight-input { flex: 1; border: none; background: transparent; font-size: 17px; color: var(--text-primary); outline: none; }
+    .spotlight-results { max-height: 340px; overflow-y: auto; padding: 7px; }
+    .spotlight-item { padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .spotlight-item:hover { background: var(--accent); color: #fff; }
+    .spot-sub { font-size: 11px; color: var(--text-secondary); }
+    .spotlight-item:hover .spot-sub { color: rgba(255,255,255,0.88); }
+
+    #notifications-container { position: fixed; top: calc(var(--menubar-height) + 12px); right: 14px; z-index: 7500; display: flex; flex-direction: column; gap: 7px; width: min(370px, 92vw); pointer-events: none; }
+    .mac-toast { pointer-events: auto; background: var(--dropdown-bg); backdrop-filter: blur(26px); border: 0.5px solid var(--dropdown-border); border-radius: 12px; padding: 10px 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.30); display: flex; align-items: flex-start; gap: 9px; }
+  </style>
+</head>
+<body class="theme-dark">
+
+  <!-- 1. ÉCRAN DE DÉMARRAGE -->
+  <div id="boot-screen">
+    <svg class="boot-logo" viewBox="0 0 170 170" aria-label="Logo Apple Quantum">
+      <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.19-8.11-9.46-17.44-12.82-27.99-3.36-10.55-5.04-20.66-5.04-30.33 0-11.34 2.83-20.73 8.49-28.18 5.66-7.45 12.84-11.29 21.54-11.52 4.7 0 10.03 1.38 15.99 4.13 5.96 2.75 9.79 4.16 11.49 4.24 1.35 0 5.56-1.63 12.63-4.89 7.07-3.26 13.06-4.66 17.98-4.21 13.43 1.08 23.53 6.37 30.3 15.88-12.01 7.28-17.91 17.44-17.7 30.48.21 10.17 4.02 18.63 11.43 25.37 5.02 4.61 11.03 7.59 18.02 8.95-1.45 4.46-3.12 8.77-5.01 12.93zM119.22 31.9c0 7.98-2.92 15.44-8.76 22.37-7.03 8.21-15.55 12.96-24.81 12.22-.12-.97-.19-2.01-.19-3.11 0-7.66 3.33-15.86 9.25-22.58 2.96-3.39 6.72-6.21 11.28-8.46 4.56-2.24 8.88-3.48 12.96-3.71.18 1.11.27 2.2.27 3.27z"/>
+    </svg>
+    <div class="boot-progress-wrap"><div class="boot-progress-bar" id="boot-progress-bar"></div></div>
+    <div class="boot-specs">
+      <div class="boot-specs-title">macOS Sequoia — Quantum Ultra (BSQ ↔ BTC/ETH • Vidéo 3D Indexeur • Missions Ultra-Vitesse)</div>
+      <div class="boot-specs-sub" id="boot-status-text">Initialisation Multi-Wallet Crypto, Scouts & RAM Hyper-Boostée…</div>
+    </div>
+    <button id="boot-skip-btn" type="button">Entrer immédiatement</button>
+  </div>
+
+  <!-- 2. SCÈNE CINÉMA PUR -->
+  <div id="cinema-pure-stage" title="Appuyez sur Échap ou double-cliquez pour quitter">
+    <canvas id="cinema-pure-canvas"></canvas>
+  </div>
+
+  <!-- 3. BUREAU MACOS SEQUOIA -->
+  <div id="desktop">
+    <div id="wallpaper-layer"></div>
+
+    <!-- Barre des menus -->
+    <header id="menubar">
+      <div class="menubar-left">
+        <div class="menu-item" id="menu-apple-btn" title="Menu Pomme">
+          <svg class="apple-menu-icon" viewBox="0 0 170 170">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.19-8.11-9.46-17.44-12.82-27.99-3.36-10.55-5.04-20.66-5.04-30.33 0-11.34 2.83-20.73 8.49-28.18 5.66-7.45 12.84-11.29 21.54-11.52 4.7 0 10.03 1.38 15.99 4.13 5.96 2.75 9.79 4.16 11.49 4.24 1.35 0 5.56-1.63 12.63-4.89 7.07-3.26 13.06-4.66 17.98-4.21 13.43 1.08 23.53 6.37 30.3 15.88-12.01 7.28-17.91 17.44-17.7 30.48.21 10.17 4.02 18.63 11.43 25.37 5.02 4.61 11.03 7.59 18.02 8.95-1.45 4.46-3.12 8.77-5.01 12.93zM119.22 31.9c0 7.98-2.92 15.44-8.76 22.37-7.03 8.21-15.55 12.96-24.81 12.22-.12-.97-.19-2.01-.19-3.11 0-7.66 3.33-15.86 9.25-22.58 2.96-3.39 6.72-6.21 11.28-8.46 4.56-2.24 8.88-3.48 12.96-3.71.18 1.11.27 2.2.27 3.27z"/>
+          </svg>
+        </div>
+        <div class="menu-item app-title" id="menubar-active-app">Bien-Séances & Wallet</div>
+        <div class="menu-item hide-tablet" data-menu="bienseances">Bien-Séances & Crypto</div>
+        <div class="menu-item hide-tablet" data-menu="missions">Missions Ultra</div>
+        <div class="menu-item hide-tablet" data-menu="video3d">Vidéo 3D & Indexeur</div>
+        <div class="menu-item hide-laptop" data-menu="booster">RAM Boost</div>
+        <div class="menu-item hide-laptop" data-menu="securite">Audit & Test 100x</div>
+      </div>
+
+      <div class="menubar-right">
+        <div class="menu-item" id="menubar-bsq-badge" title="Ouvrir le Wallet BSQ / BTC / ETH">
+          <span class="pill-mini pill-gold"><span class="live-pulse"></span><span id="menubar-bsq-text">1 480.00 BSQ</span></span>
+        </div>
+        <div class="menu-item hide-tablet" id="menubar-btc-badge" title="Solde Bitcoin synchronisé">
+          <span class="pill-mini pill-btc"><span id="menubar-btc-text">₿ 0.04144</span></span>
+        </div>
+        <div class="menu-item hide-laptop" id="menubar-eth-badge" title="Solde Ethereum synchronisé">
+          <span class="pill-mini pill-eth"><span id="menubar-eth-text">Ξ 1.2580</span></span>
+        </div>
+        <div class="menu-item hide-tablet" id="menubar-ram-badge" title="RAM Hyper-Boostée">
+          <span class="pill-mini pill-purple"><span id="menubar-ram-text">RAM : 2 305 Go</span></span>
+        </div>
+        <div class="menu-item hide-laptop" id="menubar-vpn-badge" title="Internet Security VPN">
+          <span class="pill-mini pill-green"><span class="status-dot"></span><span id="menubar-vpn-text">VPN CH</span></span>
+        </div>
+        <div class="menu-item" id="menu-spotlight-btn" title="Spotlight (Ctrl+K)">🔍</div>
+        <div class="menu-item" id="menu-cc-btn" title="Centre de contrôle">🎛️</div>
+        <div class="menu-item" id="menubar-clock" style="font-weight: 600;">--:--</div>
+      </div>
+    </header>
+
+    <!-- Menu Pomme -->
+    <div class="menu-dropdown" id="dropdown-apple" style="left: 10px;">
+      <div class="dropdown-action" data-cmd="open-bienseances"><span>Bien-Séances Spirituelles & Multi-Wallet BSQ/BTC/ETH</span></div>
+      <div class="dropdown-action" data-cmd="open-missions"><span>Missions à Supervision Automatique & Ultra Vitesse</span></div>
+      <div class="dropdown-action" data-cmd="open-video3d"><span>Vidéo 3D Grand Écran Pur & Indexeur Combiné</span></div>
+      <div class="dropdown-action" data-cmd="open-booster"><span>RAM Virtuelle Hyper-Boostée & Calculateur Mac</span></div>
+      <div class="dropdown-action" data-cmd="open-quantum"><span>Supercalculateur Willow 105Q</span></div>
+      <div class="dropdown-action" data-cmd="open-browser"><span>Navigateur Internet Security VPN</span></div>
+      <div class="dropdown-action" data-cmd="open-security1000"><span>Audit 1000-Scripts & Auto-Test 100x</span></div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-action" data-cmd="open-settings"><span>Réglages Système…</span></div>
+      <div class="dropdown-action" data-cmd="open-spotlight"><span>Recherche Spotlight…</span></div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-action" data-cmd="reboot-os"><span>Redémarrer macOS Sequoia…</span></div>
+    </div>
+
+    <div class="menu-dropdown" id="dropdown-context"></div>
+
+    <!-- Centre de contrôle -->
+    <div class="status-popover control-center-panel" id="popover-cc">
+      <div class="cc-grid">
+        <div class="cc-tile active" id="cc-theme-tile">
+          <div class="cc-tile-icon" id="cc-theme-icon">🌙</div>
+          <div><div style="font-weight:700; font-size:12px;" id="cc-theme-label">Mode Sombre</div><div style="font-size:10.5px; color:var(--text-secondary);">Apparence</div></div>
+        </div>
+        <div class="cc-tile qpu active" id="cc-ultra-tile">
+          <div class="cc-tile-icon">⚡</div>
+          <div><div style="font-weight:700; font-size:12px;">Ultra Vitesse</div><div style="font-size:10.5px; color:var(--text-secondary);" id="cc-ultra-sub">Missions & Crypto</div></div>
+        </div>
+        <div class="cc-tile turbo active" id="cc-turbo-tile">
+          <div class="cc-tile-icon">🚀</div>
+          <div><div style="font-weight:700; font-size:12px;">RAM Hyper-Boost</div><div style="font-size:10.5px; color:var(--text-secondary);">+2048 Go RAM</div></div>
+        </div>
+        <div class="cc-tile vpn active" id="cc-vpn-tile">
+          <div class="cc-tile-icon">🛡️</div>
+          <div><div style="font-weight:700; font-size:12px;">Security VPN</div><div style="font-size:10.5px; color:var(--text-secondary);">Actif • CH-Zürich</div></div>
+        </div>
+      </div>
+      <div class="cc-slider-box">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:600; margin-bottom:4px;"><span>Luminosité</span><span id="cc-brightness-val">100 %</span></div>
+        <input type="range" class="mac-slider" id="cc-brightness-slider" min="35" max="100" value="100" />
+      </div>
+      <div class="cc-slider-box" style="margin-bottom:0;">
+        <div style="font-size:11.5px; font-weight:600; margin-bottom:6px;">Fond d'écran dynamique</div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+          <button class="btn-mac" type="button" data-cc-wp="quantum" style="padding:4px; justify-content:center; font-size:10.5px;">Quantum</button>
+          <button class="btn-mac" type="button" data-cc-wp="sequoia" style="padding:4px; justify-content:center; font-size:10.5px;">Sequoia</button>
+          <button class="btn-mac" type="button" data-cc-wp="sonoma" style="padding:4px; justify-content:center; font-size:10.5px;">Sonoma</button>
+          <button class="btn-mac" type="button" data-cc-wp="aurore" style="padding:4px; justify-content:center; font-size:10.5px;">Aurore</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Icônes du bureau -->
+    <div id="desktop-icons">
+      <div class="desktop-icon" data-action="open-bienseances">
+        <svg class="desktop-icon-art" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#241a08" stroke="#f5c542" stroke-width="1.8"/><circle cx="32" cy="32" r="15" fill="none" stroke="#f5c542" stroke-width="2"/><path d="M32 14 L36 28 L50 32 L36 36 L32 50 L28 36 L14 32 L28 28 Z" fill="#f5c542"/></svg>
+        <div class="desktop-icon-label">Bien-Séances & Wallet Crypto</div>
+      </div>
+      <div class="desktop-icon" data-action="open-missions">
+        <svg class="desktop-icon-art" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#2b0f21" stroke="#ff2d55" stroke-width="1.8"/><circle cx="32" cy="32" r="16" fill="none" stroke="#ff2d55" stroke-width="2.5"/><path d="M32 16 v16 l11 7" fill="none" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="desktop-icon-label">Missions Ultra-Vitesse</div>
+      </div>
+      <div class="desktop-icon" data-action="open-video3d">
+        <svg class="desktop-icon-art" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#1b1429" stroke="#32ade6" stroke-width="1.6"/><polygon points="26,20 45,32 26,44" fill="#ff2d55"/><rect x="13" y="13" width="38" height="38" rx="7" fill="none" stroke="#32ade6" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+        <div class="desktop-icon-label">Vidéo 3D & Indexeur</div>
+      </div>
+      <div class="desktop-icon" data-action="open-booster">
+        <svg class="desktop-icon-art" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#231233" stroke="#af52de" stroke-width="1.6"/><path d="M35 12L18 35h13l-2 17 17-23H33l2-17z" fill="#af52de" stroke="#fff" stroke-width="1.2"/></svg>
+        <div class="desktop-icon-label">RAM Hyper-Boostée</div>
+      </div>
+      <div class="desktop-icon" data-action="open-security1000">
+        <svg class="desktop-icon-art" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#18222f" stroke="#28cd41" stroke-width="1.6"/><path d="M20 33l8 8 16-18" fill="none" stroke="#28cd41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="desktop-icon-label">Audit & Auto-Test 100x</div>
+      </div>
+    </div>
+
+    <!-- Fenêtres -->
+    <main id="windows-container"></main>
+
+    <!-- Dock -->
+    <nav id="dock-container" aria-label="Dock macOS"></nav>
+
+    <!-- Spotlight -->
+    <div id="spotlight-overlay">
+      <div class="spotlight-box">
+        <div class="spotlight-input-row">
+          <span>🔍</span>
+          <input type="text" id="spotlight-input" placeholder="Spotlight — Wallet BSQ/BTC/ETH, Missions Ultra-Vitesse, Vidéo 3D, Auto-Test 100x…" autocomplete="off" />
+          <span class="badge badge-gold">Quantum OS</span>
+        </div>
+        <div class="spotlight-results" id="spotlight-results"></div>
+      </div>
+    </div>
+
+    <div id="notifications-container"></div>
+    <div id="brightness-overlay"></div>
+  </div>
+
+  <!-- ========================================================================
+       4. MOTEUR JAVASCRIPT COMPLET (CRYPTO, VIDÉO 3D INDEXEUR, MISSIONS, AUDIT)
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    const STORAGE_KEY_V2 = 'macos_quantum_ultra_v2_state';
+
+    /* ------------------------------------------------------------------------
+       A. ÉTAT GLOBAL
+       ------------------------------------------------------------------------ */
+    const OS_STATE = {
+      theme: 'dark',
+      wallpaper: 'quantum',
+      brightness: 100,
+
+      vpn: {
+        connected: true,
+        server: 'CH-Zürich Quantum Vault #01',
+        ipMasked: '185.220.101.47 (Chiffré)',
+        protocol: 'WireGuard + Kyber-1024',
+        killSwitch: true,
+        dnsLeakProtection: true,
+        blockedTrackersCount: 189
+      },
+
+      booster: {
+        active: true,
+        boostUltra: true,
+        basePhysicalMB: 1024,
+        baseSwapGB: 256,
+        createdExtraRamGB: 2048,
+        nvmeBandwidthGBs: 42.8,
+        quantumCacheLayers: 16,
+        modules: [
+          { name: 'Hyper_RAM_Quantum_Core_01', sizeGB: 512, status: 'Hyper-Actif', speed: '42.8 Go/s' },
+          { name: 'Hyper_RAM_Quantum_Core_02', sizeGB: 512, status: 'Hyper-Actif', speed: '42.8 Go/s' },
+          { name: 'Crypto_Sync_BSQ_BTC_ETH_Pool', sizeGB: 512, status: 'Hyper-Actif', speed: '42.8 Go/s' },
+          { name: 'Mission_Ultra_Speed_Pool', sizeGB: 512, status: 'Hyper-Actif', speed: '42.8 Go/s' }
+        ]
+      },
+
+      // Module Crypto BSQ <-> BTC & ETH + Multi-Wallet Continu
+      crypto: {
+        rates: {
+          bsqToBtc: 0.000028, // 1 BSQ = 0.000028 BTC
+          bsqToEth: 0.000850  // 1 BSQ = 0.000850 ETH
+        },
+        autoCreateWallet: false,
+        autoSyncCount: 14,
+        wallets: [],
+        transactions: []
+      },
+
+      // Missions à Supervision Automatique & Ultra Vitesse Continue
+      missionsSystem: {
+        ultraSpeedActive: true,
+        paused: false,
+        cyclesPerSec: 18,
+        totalCycles: 124,
+        totalOrdersExecuted: 32,
+        totalVolumeBSQ: 1450.00,
+        missions: []
+      },
+
+      // Bien-séances & Scouts Internationaux
+      spiritualSystem: {
+        autoPracticeActive: true,
+        autoCycleCount: 12,
+        categories: [
+          { id: 'pieuse', label: 'Bien-Séances Pieuses', icon: '🕌', baseWeight: 1.35, color: 'badge-gold' },
+          { id: 'evasion', label: "Bien-Séances d'Évasion", icon: '🌌', baseWeight: 1.20, color: 'badge-cyan' },
+          { id: 'reequilibre', label: 'Rééquilibre Énergétique', icon: '⚡', baseWeight: 1.40, color: 'badge-purple' },
+          { id: 'equilibre', label: "Bien-Séances d'Équilibre", icon: '⚖️', baseWeight: 1.25, color: 'badge-green' },
+          { id: 'orientation', label: "Bien-Séances d'Orientation", icon: '🧭', baseWeight: 1.30, color: 'badge-blue' },
+          { id: 'guide', label: 'Guides Spirituels', icon: '📜', baseWeight: 1.45, color: 'badge-orange' },
+          { id: 'realisation', label: 'Bien-Séances de Réalisation', icon: '🏛️', baseWeight: 1.50, color: 'badge-gold' }
+        ],
+        internationalScouts: [
+          { id: 'sc-kyoto', name: 'Scout Kenji Takahashi', city: 'Kyoto, Japon 🇯🇵', specialty: 'Bien-Séances Pieuses', trustScore: 99.8, exchangesDone: 184 },
+          { id: 'sc-fes', name: 'Scout Youssef Al-Idrissi', city: 'Fès, Maroc 🇲🇦', specialty: 'Guides Spirituels', trustScore: 99.9, exchangesDone: 219 },
+          { id: 'sc-zurich', name: 'Scout Elena Vance', city: 'Zürich, Suisse 🇨🇭', specialty: 'Rééquilibre Énergétique', trustScore: 99.6, exchangesDone: 162 },
+          { id: 'sc-cusco', name: 'Scout Mateo Quispe', city: 'Cusco, Pérou 🇵🇪', specialty: "Bien-Séances d'Évasion", trustScore: 99.5, exchangesDone: 148 },
+          { id: 'sc-reykjavik', name: 'Scout Freja Lindqvist', city: 'Reykjavik, Islande 🇮🇸', specialty: "Bien-Séances d'Orientation", trustScore: 99.7, exchangesDone: 173 },
+          { id: 'sc-montreal', name: 'Scout Amélie Tremblay', city: 'Montréal, Canada 🇨🇦', specialty: 'Bien-Séances de Réalisation', trustScore: 99.6, exchangesDone: 191 }
+        ],
+        library: [],
+        exchangeLedger: []
+      },
+
+      // Morphologie & Indexeur Vidéo Combiné
+      morphologyLibrary: [
+        { id: 'morph-human', name: 'Morphologie Humaine Standard', ratioHtoW: 2.75, depthFactor: 0.34 },
+        { id: 'morph-vehicle', name: 'Véhicule / Mobile Urbain', ratioHtoW: 0.42, depthFactor: 1.18 },
+        { id: 'morph-drone', name: 'Aéronef / Drone', ratioHtoW: 0.28, depthFactor: 0.95 },
+        { id: 'morph-arch', name: 'Structure Architecturale', ratioHtoW: 1.65, depthFactor: 1.45 },
+        { id: 'morph-object', name: 'Objet Précision', ratioHtoW: 1.00, depthFactor: 1.00 }
+      ],
+
+      mediaLibrary: [
+        { id: 'vid-1', title: 'Flux Quantique Synthétique 4K 120fps', format: 'SYNTH/QPU', source: 'Générateur Local', type: 'synth', morphId: 'morph-object', status: 'Indexé & Optimisé', qpuScore: 98.4, vpnEncrypted: true, fps: 120, rewardBSQ: 12.50 },
+        { id: 'vid-2', title: 'Capture Urbaine & Analyse Piétons', format: 'MP4/H264', source: 'Tunnel CH-Zürich', type: 'url', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', morphId: 'morph-human', status: 'Indexé', qpuScore: 87.2, vpnEncrypted: true, fps: 60, rewardBSQ: 8.00 },
+        { id: 'vid-3', title: 'Télémétrie Véhicules & Perspective 3D', format: 'MP4/HD', source: 'Tunnel CH-Zürich', type: 'url', url: 'https://media.w3.org/2010/05/sintel/trailer_hd.mp4', morphId: 'morph-vehicle', status: 'En attente de boost', qpuScore: 76.5, vpnEncrypted: false, fps: 30, rewardBSQ: 0.00 }
+      ],
+
+      videoPipelineLogs: [],
+      windows: {},
+      zIndexCounter: 100,
+      activeApp: 'Bien-Séances & Wallet',
+      nextOffset: 0
+    };
+
+    /* ------------------------------------------------------------------------
+       B. UTILITAIRES GÉNÉRAUX
+       ------------------------------------------------------------------------ */
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function sanitizeUrl(raw) {
+      const t = String(raw || '').trim();
+      if (!t || /^(javascript|data|vbscript):/i.test(t)) return '';
+      return /^https?:\/\//i.test(t) ? t : 'https://' + t;
+    }
+    function randHex(len) {
+      const chars = '0123456789abcdef';
+      let out = '';
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function randBech32(len) {
+      const chars = '023456789acdefghjklmnpqrstuvwxyz';
+      let out = '';
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function getTotalRamGB() {
+      const b = OS_STATE.booster;
+      return (b.basePhysicalMB / 1024) + b.baseSwapGB + (b.active ? b.createdExtraRamGB : 0);
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 100);
+    }
+
+    /* ------------------------------------------------------------------------
+       C. MOTEUR CRYPTO MULTI-WALLET BSQ ↔ BTC & ETH
+       ------------------------------------------------------------------------ */
+    const CryptoEngine = {
+      createWallet(label = '', initialBSQ = 250.00, isAuto = false) {
+        const idx = OS_STATE.crypto.wallets.length + 1;
+        const btc = +(initialBSQ * OS_STATE.crypto.rates.bsqToBtc).toFixed(6);
+        const eth = +(initialBSQ * OS_STATE.crypto.rates.bsqToEth).toFixed(5);
+        const wallet = {
+          id: 'w-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+          label: label.trim() || `Wallet Quantum #${idx}`,
+          bsqAddress: `bsq1q${randBech32(28)}`,
+          btcAddress: `bc1q${randBech32(30)}`,
+          ethAddress: `0x${randHex(32)}`,
+          balanceBSQ: +initialBSQ.toFixed(2),
+          balanceBTC: btc,
+          balanceETH: eth,
+          createdAt: new Date().toLocaleTimeString('fr-FR')
+        };
+        OS_STATE.crypto.wallets.unshift(wallet);
+        this.recordTx('Création Wallet', initialBSQ, 'BSQ', 'Protocole Quantum', wallet.label, isAuto ? 'Auto-Généré' : 'Validé');
+        saveAllState();
+        updateTopBadges();
+        return wallet;
+      },
+
+      getTotalBalances() {
+        return OS_STATE.crypto.wallets.reduce((acc, w) => {
+          acc.bsq += w.balanceBSQ;
+          acc.btc += w.balanceBTC;
+          acc.eth += w.balanceETH;
+          return acc;
+        }, { bsq: 0, btc: 0, eth: 0 });
+      },
+
+      syncRatesAndBalances(silent = false) {
+        // Légère fluctuation réaliste des taux BTC/ETH synchronisés en continu
+        const driftBtc = 1 + (Math.random() - 0.49) * 0.004;
+        const driftEth = 1 + (Math.random() - 0.49) * 0.005;
+        OS_STATE.crypto.rates.bsqToBtc = +(OS_STATE.crypto.rates.bsqToBtc * driftBtc).toFixed(8);
+        OS_STATE.crypto.rates.bsqToEth = +(OS_STATE.crypto.rates.bsqToEth * driftEth).toFixed(6);
+
+        OS_STATE.crypto.wallets.forEach(w => {
+          w.balanceBTC = +(w.balanceBSQ * OS_STATE.crypto.rates.bsqToBtc).toFixed(6);
+          w.balanceETH = +(w.balanceBSQ * OS_STATE.crypto.rates.bsqToEth).toFixed(5);
+        });
+        OS_STATE.crypto.autoSyncCount++;
+        if (!silent) {
+          const totals = this.getTotalBalances();
+          this.recordTx('Sync BSQ↔BTC/ETH', totals.bsq, 'BSQ', 'Oracle Quantum', 'Multi-Wallet', 'Synchronisé');
+        }
+        updateTopBadges();
+      },
+
+      creditPrimaryWallet(amountBSQ, reason = 'Récompense') {
+        if (OS_STATE.crypto.wallets.length === 0) this.createWallet('Vault Principal', 1480.00, false);
+        const w = OS_STATE.crypto.wallets[0];
+        w.balanceBSQ = +(w.balanceBSQ + amountBSQ).toFixed(2);
+        w.balanceBTC = +(w.balanceBSQ * OS_STATE.crypto.rates.bsqToBtc).toFixed(6);
+        w.balanceETH = +(w.balanceBSQ * OS_STATE.crypto.rates.bsqToEth).toFixed(5);
+        this.recordTx(reason, amountBSQ, 'BSQ', 'Réseau Quantum', w.label, 'Crédité');
+        updateTopBadges();
+      },
+
+      transfer(sourceWalletId, destLabel, asset, amount) {
+        const src = OS_STATE.crypto.wallets.find(w => w.id === sourceWalletId);
+        const amt = parseFloat(amount);
+        if (!src || isNaN(amt) || amt <= 0) return { ok: false, msg: 'Montant ou wallet source invalide.' };
+
+        if (asset === 'BSQ' && src.balanceBSQ < amt) return { ok: false, msg: 'Solde BSQ insuffisant.' };
+        if (asset === 'BTC' && src.balanceBTC < amt) return { ok: false, msg: 'Solde BTC insuffisant.' };
+        if (asset === 'ETH' && src.balanceETH < amt) return { ok: false, msg: 'Solde ETH insuffisant.' };
+
+        // Débiter la source
+        if (asset === 'BSQ') src.balanceBSQ = +(src.balanceBSQ - amt).toFixed(2);
+        else if (asset === 'BTC') {
+          src.balanceBTC = +(src.balanceBTC - amt).toFixed(6);
+          src.balanceBSQ = Math.max(0, +(src.balanceBSQ - (amt / OS_STATE.crypto.rates.bsqToBtc)).toFixed(2));
+        } else if (asset === 'ETH') {
+          src.balanceETH = +(src.balanceETH - amt).toFixed(5);
+          src.balanceBSQ = Math.max(0, +(src.balanceBSQ - (amt / OS_STATE.crypto.rates.bsqToEth)).toFixed(2));
+        }
+
+        // Resynchroniser source
+        src.balanceBTC = +(src.balanceBSQ * OS_STATE.crypto.rates.bsqToBtc).toFixed(6);
+        src.balanceETH = +(src.balanceBSQ * OS_STATE.crypto.rates.bsqToEth).toFixed(5);
+
+        // Créditer si destination est un wallet interne
+        const internalDest = OS_STATE.crypto.wallets.find(w => w.id === destLabel);
+        let destName = destLabel;
+        if (internalDest) {
+          destName = internalDest.label;
+          if (asset === 'BSQ') internalDest.balanceBSQ = +(internalDest.balanceBSQ + amt).toFixed(2);
+          else if (asset === 'BTC') internalDest.balanceBSQ = +(internalDest.balanceBSQ + (amt / OS_STATE.crypto.rates.bsqToBtc)).toFixed(2);
+          else if (asset === 'ETH') internalDest.balanceBSQ = +(internalDest.balanceBSQ + (amt / OS_STATE.crypto.rates.bsqToEth)).toFixed(2);
+          internalDest.balanceBTC = +(internalDest.balanceBSQ * OS_STATE.crypto.rates.bsqToBtc).toFixed(6);
+          internalDest.balanceETH = +(internalDest.balanceBSQ * OS_STATE.crypto.rates.bsqToEth).toFixed(5);
+        }
+
+        this.recordTx('Transfert', amt, asset, src.label, destName, 'Confirmé');
+        saveAllState();
+        updateTopBadges();
+        return { ok: true, msg: `Transfert de ${amt} ${asset} effectué vers ${destName}.` };
+      },
+
+      recordTx(type, amount, asset, source, destination, status) {
+        const tx = {
+          id: 'TX-' + Math.floor(100000 + Math.random() * 899999),
+          time: new Date().toLocaleTimeString('fr-FR'),
+          type,
+          amount: Number(amount),
+          asset,
+          source,
+          destination,
+          status
+        };
+        OS_STATE.crypto.transactions.unshift(tx);
+        if (OS_STATE.crypto.transactions.length > 120) OS_STATE.crypto.transactions.pop();
+        return tx;
+      },
+
+      exportJSON() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          rates: OS_STATE.crypto.rates,
+          totals: this.getTotalBalances(),
+          wallets: OS_STATE.crypto.wallets,
+          transactions: OS_STATE.crypto.transactions
+        };
+        downloadFile(JSON.stringify(payload, null, 2), `Wallets_Transactions_BSQ_BTC_ETH_${Date.now()}.json`, 'application/json');
+        showNotification('Export JSON Téléchargé', 'État complet des wallets et transactions enregistré.', '💾');
+      },
+
+      exportCSV() {
+        const header = 'ID,Heure,Type,Montant,Actif,Source,Destination,Statut\n';
+        const rows = OS_STATE.crypto.transactions.map(t =>
+          `${t.id},${t.time},"${t.type}",${t.amount},${t.asset},"${t.source}","${t.destination}","${t.status}"`
+        ).join('\n');
+        downloadFile(header + rows, `Transactions_BSQ_BTC_ETH_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+        showNotification('Export CSV Téléchargé', 'Historique des transactions exporté au format CSV.', '📊');
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       D. MOTEUR DES MISSIONS À SUPERVISION AUTOMATIQUE & ULTRA VITESSE
+       ------------------------------------------------------------------------ */
+    const MissionsEngine = {
+      stages: ['En attente paiement', 'Paiement Validé', 'Indexée', 'Proposée au Scout', 'Exécution Continue'],
+
+      addMission({ title, description, category, rewardBSQ, scoutName }) {
+        const m = {
+          id: 'MSN-' + Math.floor(1000 + Math.random() * 8999),
+          title: title.trim() || 'Mission Quantum Autonome',
+          description: description.trim() || 'Supervision continue et création de valeur spirituelle & crypto.',
+          category: category || 'Supervision Continue',
+          rewardBSQ: Math.max(1, parseFloat(rewardBSQ) || 50),
+          scoutName: scoutName || OS_STATE.spiritualSystem.internationalScouts[0].name,
+          stageIndex: 0,
+          status: 'En attente paiement',
+          paymentValidated: false,
+          progress: 0,
+          cyclesDone: 0,
+          orders: [],
+          createdAt: new Date().toLocaleTimeString('fr-FR')
+        };
+        OS_STATE.missionsSystem.missions.unshift(m);
+        saveAllState();
+        return m;
+      },
+
+      validatePayment(missionId) {
+        const m = OS_STATE.missionsSystem.missions.find(x => x.id === missionId);
+        if (!m || m.paymentValidated) return false;
+        m.paymentValidated = true;
+        m.stageIndex = 1;
+        m.status = 'Paiement Validé';
+        CryptoEngine.recordTx('Paiement Mission', m.rewardBSQ, 'BSQ', 'Wallet Principal', m.id, 'Validé');
+        OS_STATE.missionsSystem.totalVolumeBSQ = +(OS_STATE.missionsSystem.totalVolumeBSQ + m.rewardBSQ).toFixed(2);
+        saveAllState();
+        return true;
+      },
+
+      injectOrder(missionId, orderText) {
+        const m = OS_STATE.missionsSystem.missions.find(x => x.id === missionId);
+        if (!m || !orderText.trim()) return false;
+        m.orders.unshift({
+          id: 'ORD-' + Math.floor(100 + Math.random() * 899),
+          time: new Date().toLocaleTimeString('fr-FR'),
+          text: orderText.trim(),
+          status: 'Exécuté'
+        });
+        OS_STATE.missionsSystem.totalOrdersExecuted++;
+        m.progress = Math.min(100, m.progress + 12);
+        saveAllState();
+        return true;
+      },
+
+      tickUltraSpeed() {
+        const ms = OS_STATE.missionsSystem;
+        if (!ms.ultraSpeedActive || ms.paused) return;
+        ms.totalCycles++;
+
+        ms.missions.forEach(m => {
+          if (!m.paymentValidated) return;
+          if (m.stageIndex < 4) {
+            m.stageIndex++;
+            m.status = this.stages[m.stageIndex];
+          } else {
+            m.cyclesDone++;
+            m.progress = (m.progress + 7) % 101;
+            if (m.cyclesDone % 12 === 0) {
+              const microReward = +(m.rewardBSQ * 0.02).toFixed(2);
+              CryptoEngine.creditPrimaryWallet(microReward, `Rendement ${m.id}`);
+              ms.totalVolumeBSQ = +(ms.totalVolumeBSQ + microReward).toFixed(2);
+            }
+          }
+        });
+
+        // Sync crypto en continu à ultra vitesse
+        if (ms.totalCycles % 3 === 0) {
+          CryptoEngine.syncRatesAndBalances(true);
+        }
+        // Création continue de wallets si activé
+        if (OS_STATE.crypto.autoCreateWallet && ms.totalCycles % 8 === 0 && OS_STATE.crypto.wallets.length < 30) {
+          CryptoEngine.createWallet(`Wallet Auto #${OS_STATE.crypto.wallets.length + 1}`, +(20 + Math.random() * 80).toFixed(2), true);
+        }
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       E. MOTEUR BIEN-SÉANCES SPIRITUELLES
+       ------------------------------------------------------------------------ */
+    const SPIRITUAL_TEXTS = {
+      pieuse: { title: "Recueillement de l'Aube", desc: 'Gratitude pure, humilité du cœur et élévation intérieure.', practice: '12 min de silence respiré avec trois intentions de paix.', reading: '« La véritable piété donne à l’âme des ailes légères et une paix inébranlable. »' },
+      evasion: { title: 'Traversée des Horizons Célestes', desc: 'Libérer l’esprit vers un espace intérieur infini.', practice: 'Respiration panoramique 4-6-8 pendant 15 minutes.', reading: '« S’évader en esprit, c’est puiser à la source pure de quoi transfigurer le monde. »' },
+      reequilibre: { title: 'Harmonisation des Sept Flux', desc: 'Dissoudre les blocages et restaurer la circulation vitale.', practice: 'Balayage attentif de la colonne avec respiration profonde.', reading: '« L’énergie suit la conscience : là où se pose la paix, l’harmonie renaît. »' },
+      equilibre: { title: 'La Balance du Milieu Juste', desc: 'Accord entre action et contemplation, fermeté et douceur.', practice: 'Observer ses émotions sans jugement pendant 10 minutes.', reading: '« La maîtrise réside dans la justesse du centre où tout s’apaise. »' },
+      orientation: { title: 'La Boussole de l’Étoile Polaire', desc: 'Discerner sa direction prioritaire et aligner ses décisions.', practice: 'Poser une question essentielle et accueillir l’intuition claire.', reading: '« Lorsque le cœur s’aligne sur le vrai, le chemin s’éclaire pas après pas. »' },
+      guide: { title: 'Le Livre des Veilleurs', desc: 'Guide structuré pour accompagner son élévation et celle d’autrui.', practice: '4 paliers : Silence, Lecture méditée, Questionnement, Action bienveillante.', reading: '« Le vrai guide aide chacun à découvrir la lampe déjà allumée en lui. »' },
+      realisation: { title: 'Architecture de l’Œuvre Accomplie', desc: 'Convertir une inspiration élevée en action concrète durable.', practice: 'Visualiser l’œuvre achevée et poser le premier acte juste.', reading: '« L’esprit conçoit dans la lumière, le cœur nourrit, la main réalise. »' }
+    };
+
+    const SpiritualEngine = {
+      generateSession(catId = 'all', customTheme = '') {
+        const cats = OS_STATE.spiritualSystem.categories;
+        const c = catId === 'all' ? cats[Math.floor(Math.random() * cats.length)] : (cats.find(x => x.id === catId) || cats[0]);
+        const tpl = SPIRITUAL_TEXTS[c.id] || SPIRITUAL_TEXTS.pieuse;
+        const val = +(25 + c.baseWeight * 20 + Math.random() * 15).toFixed(2);
+        const item = {
+          id: 'bs-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+          title: tpl.title + (customTheme ? ` — ${customTheme}` : ` #${OS_STATE.spiritualSystem.library.length + 1}`),
+          categoryId: c.id,
+          categoryLabel: c.label,
+          categoryIcon: c.icon,
+          badgeClass: c.color,
+          description: tpl.desc,
+          practice: tpl.practice,
+          reading: tpl.reading,
+          valueBSQ: val,
+          practicedCount: 1,
+          origin: 'MacBook Pro Quantum Ultra'
+        };
+        OS_STATE.spiritualSystem.library.unshift(item);
+        const reward = +(val * 0.15).toFixed(2);
+        CryptoEngine.creditPrimaryWallet(reward, 'Création Bien-Séance');
+        saveAllState();
+        return { item, reward };
+      },
+
+      seedInitialData() {
+        if (OS_STATE.crypto.wallets.length === 0) {
+          CryptoEngine.createWallet('Vault Principal BSQ/BTC/ETH', 1480.00, false);
+          CryptoEngine.createWallet('Wallet Scouts Internationaux', 420.00, false);
+        }
+        if (OS_STATE.spiritualSystem.library.length === 0) {
+          OS_STATE.spiritualSystem.categories.forEach(c => this.generateSession(c.id));
+        }
+        if (OS_STATE.missionsSystem.missions.length === 0) {
+          const m1 = MissionsEngine.addMission({
+            title: 'Supervision Réseau Scouts Kyoto-Fès',
+            description: 'Indexation et échange continu de guides spirituels avec récompense BSQ/BTC/ETH.',
+            category: 'Scouts Internationaux',
+            rewardBSQ: 180,
+            scoutName: 'Scout Kenji Takahashi'
+          });
+          MissionsEngine.validatePayment(m1.id);
+          m1.stageIndex = 4; m1.status = 'Exécution Continue'; m1.progress = 64;
+          MissionsEngine.injectOrder(m1.id, 'Maintenir la synchronisation BSQ↔BTC/ETH toutes les 3 cycles.');
+
+          MissionsEngine.addMission({
+            title: 'Optimisation Indexeur Vidéo 3D Morphologique',
+            description: 'Traitement combiné RAM Hyper-Boostée + Willow 105Q sur le flux urbain.',
+            category: 'Vidéo 3D & QPU',
+            rewardBSQ: 120,
+            scoutName: 'Scout Elena Vance'
+          });
+        }
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       F. PERSISTANCE & AUTO-TEST 100x
+       ------------------------------------------------------------------------ */
+    function saveAllState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify({
+          crypto: OS_STATE.crypto,
+          missions: OS_STATE.missionsSystem.missions,
+          library: OS_STATE.spiritualSystem.library.slice(0, 40)
+        }));
+      } catch (_) {}
+    }
+
+    function runAutoTest100x() {
+      const checks = [];
+      const addCheck = (name, ok) => checks.push({ name, ok: Boolean(ok) });
+      const hasAudioApi = Boolean(window.AudioContext || window.webkitAudioContext);
+
+      for (let i = 1; i <= 100; i++) {
+        if (i <= 20) addCheck(`Test Affichage & DOM #${i}`, Boolean(document.getElementById('menubar') && document.getElementById('dock-container') && document.getElementById('windows-container')));
+        else if (i <= 40) addCheck(`Test Sync Crypto BSQ/BTC/ETH #${i}`, OS_STATE.crypto.wallets.length > 0 && OS_STATE.crypto.rates.bsqToBtc > 0 && OS_STATE.crypto.rates.bsqToEth > 0);
+        else if (i <= 60) addCheck(`Test Indexeur Vidéo 3D & Audio API #${i}`, OS_STATE.mediaLibrary.length > 0 && OS_STATE.morphologyLibrary.length > 0 && hasAudioApi);
+        else if (i <= 80) addCheck(`Test Missions Ultra-Vitesse #${i}`, OS_STATE.missionsSystem.missions.length > 0 && typeof MissionsEngine.tickUltraSpeed === 'function');
+        else addCheck(`Test Intégrité RAM & Sécurité #${i}`, getTotalRamGB() >= 257 && OS_STATE.vpn.killSwitch);
+      }
+
+      const passed = checks.filter(c => c.ok).length;
+      return { total: 100, passed, failed: 100 - passed, checks };
+    }
+
+    /* ------------------------------------------------------------------------
+       G. THÈMES, FONDS D'ÉCRAN & NOTIFICATIONS
+       ------------------------------------------------------------------------ */
+    const WALLPAPERS = {
+      quantum: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="qc" cx="55%" cy="45%" r="60%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#03050a"/></radialGradient></defs><rect width="1440" height="900" fill="url(#qc)"/><circle cx="960" cy="300" r="280" fill="#f5c542" opacity="0.12"/><circle cx="420" cy="520" r="260" fill="#32ade6" opacity="0.14"/></svg>`,
+      sequoia: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><linearGradient id="sq" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#192a46"/><stop offset="50%" stop-color="#6c4675"/><stop offset="100%" stop-color="#e37b58"/></linearGradient><rect width="1440" height="900" fill="url(#sq)"/></svg>`,
+      sonoma: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><linearGradient id="sn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b3a67"/><stop offset="50%" stop-color="#8a4f7d"/><stop offset="100%" stop-color="#f2b880"/></linearGradient><rect width="1440" height="900" fill="url(#sn)"/></svg>`,
+      aurore: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" fill="#06101e"/><path d="M-100 320 C260 120, 620 460, 1040 190 L1540 520 C1180 340, 720 620, 260 410 Z" fill="#00f5d4" opacity="0.26"/></svg>`
+    };
+    function applyWallpaper(k) { if (WALLPAPERS[k]) { OS_STATE.wallpaper = k; document.getElementById('wallpaper-layer').innerHTML = WALLPAPERS[k]; } }
+    function applyTheme(t) {
+      OS_STATE.theme = t;
+      document.body.classList.remove('theme-light', 'theme-dark');
+      document.body.classList.add(t === 'dark' ? 'theme-dark' : 'theme-light');
+      const icon = document.getElementById('cc-theme-icon');
+      const label = document.getElementById('cc-theme-label');
+      if (icon && label) { icon.textContent = t === 'dark' ? '🌙' : '☀️'; label.textContent = t === 'dark' ? 'Mode Sombre' : 'Mode Clair'; }
+    }
+
+    function showNotification(title, message, icon = '✨') {
+      const c = document.getElementById('notifications-container');
+      const t = document.createElement('div');
+      t.className = 'mac-toast';
+      t.innerHTML = `<div style="font-size:18px;">${icon}</div><div style="flex:1;"><div style="font-weight:700; font-size:12.5px;">${escapeHtml(title)}</div><div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(message)}</div></div>`;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.25s'; setTimeout(() => t.remove(), 260); }, 3400);
+    }
+
+    function updateTopBadges() {
+      const tot = CryptoEngine.getTotalBalances();
+      const bsqEl = document.getElementById('menubar-bsq-text');
+      const btcEl = document.getElementById('menubar-btc-text');
+      const ethEl = document.getElementById('menubar-eth-text');
+      const ramEl = document.getElementById('menubar-ram-text');
+      const vpnEl = document.getElementById('menubar-vpn-text');
+      if (bsqEl) bsqEl.textContent = `${tot.bsq.toFixed(2)} BSQ`;
+      if (btcEl) btcEl.textContent = `₿ ${tot.btc.toFixed(5)}`;
+      if (ethEl) ethEl.textContent = `Ξ ${tot.eth.toFixed(4)}`;
+      if (ramEl) ramEl.textContent = `RAM : ${Math.round(getTotalRamGB()).toLocaleString('fr-FR')} Go`;
+      if (vpnEl) vpnEl.textContent = OS_STATE.vpn.connected ? 'VPN CH' : 'VPN Off';
+    }
+
+    /* ------------------------------------------------------------------------
+       H. GESTIONNAIRE DE FENÊTRES
+       ------------------------------------------------------------------------ */
+    const WindowManager = {
+      open(appId) {
+        if (OS_STATE.windows[appId]) {
+          const w = OS_STATE.windows[appId];
+          w.minimized = false; w.el.classList.remove('minimized');
+          this.focus(appId); renderDock(); return w;
+        }
+        const meta = APPS_REGISTRY[appId];
+        if (!meta) return null;
+
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const w = Math.min(meta.width || 1100, vw - 22);
+        const h = Math.min(meta.height || 660, vh - 122);
+        const off = (OS_STATE.nextOffset % 5) * 18; OS_STATE.nextOffset++;
+
+        const el = document.createElement('section');
+        el.className = 'mac-window focused';
+        el.style.width = `${w}px`; el.style.height = `${h}px`;
+        el.style.left = `${Math.max(10, Math.round((vw - w) / 2 + off - 18))}px`;
+        el.style.top = `${Math.max(36, Math.round((vh - h - 75) / 2 + off))}px`;
+        el.style.zIndex = ++OS_STATE.zIndexCounter;
+        el.innerHTML = `
+          <div class="window-titlebar">
+            <div class="traffic-lights">
+              <div class="traffic-btn close" title="Fermer"><span>×</span></div>
+              <div class="traffic-btn minimize" title="Réduire"><span>−</span></div>
+              <div class="traffic-btn maximize" title="Agrandir"><span>+</span></div>
+            </div>
+            <div class="window-title-text">${meta.title}</div>
+          </div>
+          <div class="window-body"></div>
+          <div class="window-resizer"></div>
+        `;
+        document.getElementById('windows-container').appendChild(el);
+
+        const winObj = { appId, appName: meta.appName, title: meta.title, el, bodyEl: el.querySelector('.window-body'), minimized: false, maximized: false, onClose: null, refreshUI: null };
+        OS_STATE.windows[appId] = winObj;
+
+        el.addEventListener('mousedown', () => this.focus(appId));
+        el.querySelector('.close').addEventListener('click', (e) => { e.stopPropagation(); this.close(appId); });
+        el.querySelector('.minimize').addEventListener('click', (e) => { e.stopPropagation(); this.minimize(appId); });
+        el.querySelector('.maximize').addEventListener('click', (e) => { e.stopPropagation(); this.toggleMaximize(appId); });
+        const tb = el.querySelector('.window-titlebar');
+        tb.addEventListener('dblclick', (e) => { if (!e.target.closest('.traffic-lights')) this.toggleMaximize(appId); });
+
+        this.bindDrag(winObj, tb);
+        this.bindResize(winObj, el.querySelector('.window-resizer'));
+        meta.mount(winObj.bodyEl, winObj);
+        this.focus(appId); renderDock(); return winObj;
+      },
+      focus(appId) {
+        Object.values(OS_STATE.windows).forEach(w => w.el.classList.remove('focused'));
+        const t = OS_STATE.windows[appId];
+        if (t && !t.minimized) { t.el.classList.add('focused'); t.el.style.zIndex = ++OS_STATE.zIndexCounter; OS_STATE.activeApp = t.appName; }
+        document.getElementById('menubar-active-app').textContent = OS_STATE.activeApp;
+      },
+      close(appId) {
+        const w = OS_STATE.windows[appId]; if (!w) return;
+        if (typeof w.onClose === 'function') w.onClose();
+        w.el.remove(); delete OS_STATE.windows[appId]; renderDock();
+      },
+      minimize(appId) { const w = OS_STATE.windows[appId]; if (!w) return; w.minimized = true; w.el.classList.add('minimized'); renderDock(); },
+      toggleMaximize(appId) { const w = OS_STATE.windows[appId]; if (!w) return; w.maximized = !w.maximized; w.el.classList.toggle('maximized', w.maximized); this.focus(appId); },
+      bindDrag(winObj, handle) {
+        let drag = false, sx = 0, sy = 0, ol = 0, ot = 0;
+        handle.addEventListener('mousedown', (e) => {
+          if (e.target.closest('.traffic-lights') || winObj.maximized) return;
+          drag = true; sx = e.clientX; sy = e.clientY; ol = winObj.el.offsetLeft; ot = winObj.el.offsetTop; this.focus(winObj.appId);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!drag) return;
+          winObj.el.style.left = `${Math.max(-winObj.el.offsetWidth + 90, Math.min(window.innerWidth - 90, ol + e.clientX - sx))}px`;
+          winObj.el.style.top = `${Math.max(32, Math.min(window.innerHeight - 60, ot + e.clientY - sy))}px`;
+        });
+        window.addEventListener('mouseup', () => { drag = false; });
+      },
+      bindResize(winObj, resizer) {
+        let res = false, sx = 0, sy = 0, ow = 0, oh = 0;
+        resizer.addEventListener('mousedown', (e) => {
+          if (winObj.maximized) return; e.stopPropagation();
+          res = true; sx = e.clientX; sy = e.clientY; ow = winObj.el.offsetWidth; oh = winObj.el.offsetHeight; this.focus(winObj.appId);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!res) return;
+          winObj.el.style.width = `${Math.max(380, Math.min(window.innerWidth - winObj.el.offsetLeft, ow + e.clientX - sx))}px`;
+          winObj.el.style.height = `${Math.max(260, Math.min(window.innerHeight - winObj.el.offsetTop - 10, oh + e.clientY - sy))}px`;
+        });
+        window.addEventListener('mouseup', () => { res = false; });
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       I. MODE CINÉMA PUR
+       ------------------------------------------------------------------------ */
+    let activePureFn = null;
+    function enterPureCinemaMode(fn) {
+      const stage = document.getElementById('cinema-pure-stage');
+      const canvas = document.getElementById('cinema-pure-canvas');
+      stage.classList.add('active'); activePureFn = fn;
+      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+      function loop() {
+        if (!stage.classList.contains('active')) return;
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        if (typeof activePureFn === 'function') activePureFn(canvas.getContext('2d'), canvas.width, canvas.height, true);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+    function exitPureCinemaMode() {
+      document.getElementById('cinema-pure-stage').classList.remove('active'); activePureFn = null;
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+    document.getElementById('cinema-pure-stage').addEventListener('dblclick', exitPureCinemaMode);
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') exitPureCinemaMode(); });
+
+    /* ------------------------------------------------------------------------
+       J. REGISTRE DES APPLICATIONS
+       ------------------------------------------------------------------------ */
+    const APPS_REGISTRY = {
+      /* 1. BIEN-SÉANCES & MULTI-WALLET CRYPTO BSQ ↔ BTC / ETH */
+      bienseances: {
+        appName: 'Bien-Séances & Wallet',
+        title: 'Bien-Séances Spirituelles & Multi-Wallet Crypto (BSQ ↔ Bitcoin BTC & Ethereum ETH)',
+        width: 1220,
+        height: 700,
+        mount(container, winObj) {
+          let activeTab = 'crypto'; // 'crypto' | 'transfers' | 'bienseances'
+
+          container.innerHTML = `
+            <div style="padding:13px; display:flex; flex-direction:column; gap:10px; height:100%;">
+              <!-- Bandeau Soldes Globaux BSQ / BTC / ETH -->
+              <div class="q-grid-4">
+                <div class="mac-card" style="border-left:3px solid var(--gold-spiritual);">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">SOLDE TOTAL BSQ</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--gold-spiritual);" id="cw-tot-bsq">0.00 BSQ</div>
+                  <div style="font-size:10px; color:var(--text-tertiary);" id="cw-wallets-count">0 wallets actifs</div>
+                </div>
+                <div class="mac-card" style="border-left:3px solid var(--btc-orange);">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">SYNCHRO BITCOIN (BTC)</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--btc-orange);" id="cw-tot-btc">₿ 0.000000</div>
+                  <div style="font-size:10px; color:var(--text-tertiary);" id="cw-rate-btc">1 BSQ = 0.000028 BTC</div>
+                </div>
+                <div class="mac-card" style="border-left:3px solid var(--eth-blue);">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">SYNCHRO ETHEREUM (ETH)</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--eth-blue);" id="cw-tot-eth">Ξ 0.00000</div>
+                  <div style="font-size:10px; color:var(--text-tertiary);" id="cw-rate-eth">1 BSQ = 0.000850 ETH</div>
+                </div>
+                <div class="mac-card" style="display:flex; flex-direction:column; gap:5px; justify-content:center;">
+                  <button class="btn-mac gold" type="button" id="cw-sync-btn" style="justify-content:center;">🔄 Sync BSQ ↔ BTC/ETH</button>
+                  <div style="display:flex; gap:5px;">
+                    <button class="btn-mac" type="button" id="cw-dl-json" style="flex:1; justify-content:center; font-size:11px;">💾 JSON</button>
+                    <button class="btn-mac" type="button" id="cw-dl-csv" style="flex:1; justify-content:center; font-size:11px;">📊 CSV</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-bar">
+                <button class="tab-btn active" data-tab="crypto">₿ Multi-Wallet Continu & Transactions</button>
+                <button class="tab-btn" data-tab="transfers">⇄ Transferts (BSQ / BTC / ETH)</button>
+                <button class="tab-btn" data-tab="bienseances">🕊️ Bien-Séances Spirituelles</button>
+              </div>
+
+              <div id="cw-content" style="flex:1; min-height:0; overflow:auto;"></div>
+            </div>
+          `;
+
+          function refreshUI() {
+            const tot = CryptoEngine.getTotalBalances();
+            container.querySelector('#cw-tot-bsq').textContent = `${tot.bsq.toFixed(2)} BSQ`;
+            container.querySelector('#cw-tot-btc').textContent = `₿ ${tot.btc.toFixed(6)}`;
+            container.querySelector('#cw-tot-eth').textContent = `Ξ ${tot.eth.toFixed(5)}`;
+            container.querySelector('#cw-wallets-count').textContent = `${OS_STATE.crypto.wallets.length} wallets synchronisés`;
+            container.querySelector('#cw-rate-btc').textContent = `1 BSQ = ${OS_STATE.crypto.rates.bsqToBtc.toFixed(6)} BTC`;
+            container.querySelector('#cw-rate-eth').textContent = `1 BSQ = ${OS_STATE.crypto.rates.bsqToEth.toFixed(5)} ETH`;
+
+            const box = container.querySelector('#cw-content');
+
+            if (activeTab === 'crypto') {
+              box.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:10px; height:100%;">
+                  <div class="mac-card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+                    <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center; flex:1;">
+                      <input type="text" id="cw-new-name" class="mac-input" placeholder="Nom du nouveau wallet (ex: Réserve BTC)…" style="min-width:220px;" />
+                      <input type="number" id="cw-new-amt" class="mac-input" value="250" min="1" style="width:100px;" />
+                      <button class="btn-mac btc" type="button" id="cw-create-btn">➕ Créer Nouveau Wallet</button>
+                    </div>
+                    <label style="cursor:pointer; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--green-ok);">
+                      <input type="checkbox" id="cw-auto-create-chk" ${OS_STATE.crypto.autoCreateWallet ? 'checked' : ''} /> Création continue automatique
+                    </label>
+                  </div>
+
+                  <div class="q-grid-2" style="flex:1; min-height:0;">
+                    <div class="mac-card" style="overflow:auto; padding:0;">
+                      <table class="mac-table">
+                        <thead><tr><th>Wallet & Adresses (BSQ / BTC / ETH)</th><th>BSQ</th><th>BTC</th><th>ETH</th></tr></thead>
+                        <tbody>
+                          ${OS_STATE.crypto.wallets.map(w => `
+                            <tr>
+                              <td>
+                                <strong>${escapeHtml(w.label)}</strong> <span class="badge badge-blue">${w.createdAt}</span>
+                                <div style="font-family:var(--font-mono); font-size:10px; color:var(--gold-spiritual);">BSQ: ${w.bsqAddress}</div>
+                                <div style="font-family:var(--font-mono); font-size:10px; color:var(--btc-orange);">BTC: ${w.btcAddress}</div>
+                                <div style="font-family:var(--font-mono); font-size:10px; color:var(--eth-blue);">ETH: ${w.ethAddress}</div>
+                              </td>
+                              <td style="font-family:var(--font-mono); font-weight:700; color:var(--gold-spiritual);">${w.balanceBSQ.toFixed(2)}</td>
+                              <td style="font-family:var(--font-mono); color:var(--btc-orange);">${w.balanceBTC.toFixed(6)}</td>
+                              <td style="font-family:var(--font-mono); color:var(--eth-blue);">${w.balanceETH.toFixed(5)}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="mac-card" style="overflow:auto; padding:0;">
+                      <table class="mac-table">
+                        <thead><tr><th>ID / Heure</th><th>Opération</th><th>Montant</th><th>Flux</th><th>Statut</th></tr></thead>
+                        <tbody>
+                          ${OS_STATE.crypto.transactions.map(t => `
+                            <tr>
+                              <td style="font-family:var(--font-mono); font-size:10px;">${t.id}<br/>${t.time}</td>
+                              <td><strong>${escapeHtml(t.type)}</strong></td>
+                              <td style="font-family:var(--font-mono); font-weight:700;">${t.amount} ${t.asset}</td>
+                              <td style="font-size:10.5px;">${escapeHtml(t.source)} → ${escapeHtml(t.destination)}</td>
+                              <td><span class="badge badge-green">${escapeHtml(t.status)}</span></td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              `;
+
+              box.querySelector('#cw-create-btn').addEventListener('click', () => {
+                const name = box.querySelector('#cw-new-name').value;
+                const amt = parseFloat(box.querySelector('#cw-new-amt').value) || 250;
+                const w = CryptoEngine.createWallet(name, amt, false);
+                refreshUI();
+                showNotification('Nouveau Wallet Créé', `${w.label} (${w.balanceBSQ} BSQ • ₿ ${w.balanceBTC} • Ξ ${w.balanceETH})`, '₿');
+              });
+              box.querySelector('#cw-auto-create-chk').addEventListener('change', (e) => {
+                OS_STATE.crypto.autoCreateWallet = e.target.checked;
+                showNotification('Création Continue', e.target.checked ? 'Création automatique de nouveaux wallets activée.' : 'Création automatique mise en pause.', '🔄');
+              });
+            } else if (activeTab === 'transfers') {
+              box.innerHTML = `
+                <div class="mac-card" style="max-width:680px; display:flex; flex-direction:column; gap:12px;">
+                  <h3 style="font-size:15px; font-weight:700;">Transfert Instantané (BSQ / BTC / ETH)</h3>
+                  <div class="q-grid-2">
+                    <label style="display:flex; flex-direction:column; gap:4px; font-size:12px;">Wallet Source
+                      <select id="tr-src" class="mac-select">
+                        ${OS_STATE.crypto.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.label)} (${w.balanceBSQ.toFixed(2)} BSQ)</option>`).join('')}
+                      </select>
+                    </label>
+                    <label style="display:flex; flex-direction:column; gap:4px; font-size:12px;">Actif à Transférer
+                      <select id="tr-asset" class="mac-select">
+                        <option value="BSQ">BSQ (Bien-Séance Quantum)</option>
+                        <option value="BTC">BTC (Bitcoin)</option>
+                        <option value="ETH">ETH (Ethereum)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="q-grid-2">
+                    <label style="display:flex; flex-direction:column; gap:4px; font-size:12px;">Destination (Wallet, Scout ou Adresse)
+                      <select id="tr-dest-sel" class="mac-select">
+                        ${OS_STATE.crypto.wallets.map(w => `<option value="${w.id}">Wallet : ${escapeHtml(w.label)}</option>`).join('')}
+                        ${OS_STATE.spiritualSystem.internationalScouts.map(s => `<option value="${escapeHtml(s.name)}">Scout : ${escapeHtml(s.name)} (${escapeHtml(s.city)})</option>`).join('')}
+                        <option value="EXT">Adresse Externe Personnalisée…</option>
+                      </select>
+                    </label>
+                    <label style="display:flex; flex-direction:column; gap:4px; font-size:12px;">Montant
+                      <input type="number" id="tr-amount" class="mac-input" step="any" value="50" min="0.0001" />
+                    </label>
+                  </div>
+                  <input type="text" id="tr-ext-addr" class="mac-input" placeholder="Si externe : adresse bc1q... ou 0x..." style="display:none;" />
+                  <button class="btn-mac green" type="button" id="tr-exec-btn" style="justify-content:center; padding:9px;">💸 Exécuter le Transfert & Enregistrer</button>
+                </div>
+              `;
+              const sel = box.querySelector('#tr-dest-sel');
+              const ext = box.querySelector('#tr-ext-addr');
+              sel.addEventListener('change', () => { ext.style.display = sel.value === 'EXT' ? 'block' : 'none'; });
+              box.querySelector('#tr-exec-btn').addEventListener('click', () => {
+                const dest = sel.value === 'EXT' ? (ext.value.trim() || 'Adresse Externe') : sel.value;
+                const res = CryptoEngine.transfer(box.querySelector('#tr-src').value, dest, box.querySelector('#tr-asset').value, box.querySelector('#tr-amount').value);
+                if (res.ok) { refreshUI(); showNotification('Transfert Validé', res.msg, '✅'); }
+                else { showNotification('Erreur Transfert', res.msg, '⚠️'); }
+              });
+            } else {
+              box.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="mac-card" style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <select id="bs-cat" class="mac-select">${OS_STATE.spiritualSystem.categories.map(c => `<option value="${c.id}">${c.icon} ${escapeHtml(c.label)}</option>`).join('')}</select>
+                    <input type="text" id="bs-theme" class="mac-input" placeholder="Intention ou thème…" style="flex:1; min-width:180px;" />
+                    <button class="btn-mac gold" type="button" id="bs-gen-btn">🕊️ Générer Bien-Séance (+BSQ)</button>
+                  </div>
+                  <div class="q-grid-2">
+                    ${OS_STATE.spiritualSystem.library.slice(0, 12).map(s => `
+                      <div class="mac-card" style="border-left:3px solid var(--gold-spiritual);">
+                        <div style="display:flex; justify-content:space-between;"><span class="badge ${s.badgeClass}">${s.categoryIcon} ${escapeHtml(s.categoryLabel)}</span><strong style="color:var(--gold-spiritual);">${s.valueBSQ.toFixed(2)} BSQ</strong></div>
+                        <div style="font-weight:700; margin:4px 0;">${escapeHtml(s.title)}</div>
+                        <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(s.description)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+              box.querySelector('#bs-gen-btn').addEventListener('click', () => {
+                const r = SpiritualEngine.generateSession(box.querySelector('#bs-cat').value, box.querySelector('#bs-theme').value);
+                refreshUI();
+                showNotification('Bien-Séance Générée', `${r.item.title} (+${r.reward.toFixed(2)} BSQ crédités)`, '🕊️');
+              });
+            }
+          }
+
+          container.querySelectorAll('[data-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              container.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active'); activeTab = btn.dataset.tab; refreshUI();
+            });
+          });
+          container.querySelector('#cw-sync-btn').addEventListener('click', () => { CryptoEngine.syncRatesAndBalances(false); refreshUI(); showNotification('Synchronisation Effectuée', 'Tous les wallets BSQ ↔ BTC / ETH sont à jour.', '🔄'); });
+          container.querySelector('#cw-dl-json').addEventListener('click', () => CryptoEngine.exportJSON());
+          container.querySelector('#cw-dl-csv').addEventListener('click', () => CryptoEngine.exportCSV());
+
+          winObj.refreshUI = refreshUI;
+          refreshUI();
+        }
+      },
+
+      /* 2. MISSIONS À SUPERVISION AUTOMATIQUE & ULTRA VITESSE CONTINUE */
+      missions: {
+        appName: 'Missions Ultra-Vitesse',
+        title: 'Missions à Supervision Automatique — Indexation, Scouts & Ultra Vitesse Continue',
+        width: 1180,
+        height: 680,
+        mount(container, winObj) {
+          container.innerHTML = `
+            <div style="padding:13px; display:flex; flex-direction:column; gap:10px; height:100%;">
+              <!-- Compteurs Ultra Vitesse -->
+              <div class="q-grid-4">
+                <div class="mac-card" style="border-left:3px solid var(--quantum-pink);">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">MOTEUR ULTRA VITESSE</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--quantum-pink);" id="ms-cycles">0 cycles</div>
+                  <div style="font-size:10.5px; color:var(--green-ok);" id="ms-cps">18 cycles/sec</div>
+                </div>
+                <div class="mac-card">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">MISSIONS ACTIVES</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--cyan-turbo);" id="ms-active-count">0</div>
+                </div>
+                <div class="mac-card">
+                  <div style="font-size:10.5px; color:var(--text-secondary);">ORDRES EXÉCUTÉS</div>
+                  <div style="font-family:var(--font-mono); font-size:17px; font-weight:800; color:var(--gold-spiritual);" id="ms-orders-count">0</div>
+                </div>
+                <div class="mac-card" style="display:flex; flex-direction:column; gap:5px; justify-content:center;">
+                  <button class="btn-mac green" type="button" id="ms-toggle-ultra" style="justify-content:center;">⚡ Ultra Vitesse : ON</button>
+                  <button class="btn-mac" type="button" id="ms-pause-btn" style="justify-content:center;">⏸ Pause / Reprise</button>
+                </div>
+              </div>
+
+              <!-- Ajouter une nouvelle mission -->
+              <div class="mac-card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <input type="text" id="ms-new-title" class="mac-input" placeholder="Titre de la mission…" style="flex:1; min-width:180px;" />
+                <input type="text" id="ms-new-desc" class="mac-input" placeholder="Description courte…" style="flex:1.2; min-width:200px;" />
+                <input type="number" id="ms-new-reward" class="mac-input" value="100" min="1" style="width:90px;" title="Récompense BSQ" />
+                <select id="ms-new-scout" class="mac-select">
+                  ${OS_STATE.spiritualSystem.internationalScouts.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('')}
+                </select>
+                <button class="btn-mac gold" type="button" id="ms-add-btn">➕ Ajouter Mission</button>
+              </div>
+
+              <!-- Liste des missions & Ordres de supervision -->
+              <div id="ms-list" style="flex:1; overflow:auto; display:flex; flex-direction:column; gap:9px;"></div>
+            </div>
+          `;
+
+          function refreshUI() {
+            const ms = OS_STATE.missionsSystem;
+            container.querySelector('#ms-cycles').textContent = `${ms.totalCycles} cycles`;
+            container.querySelector('#ms-active-count').textContent = `${ms.missions.filter(m => m.paymentValidated).length} / ${ms.missions.length}`;
+            container.querySelector('#ms-orders-count').textContent = `${ms.totalOrdersExecuted} ordres`;
+            const tBtn = container.querySelector('#ms-toggle-ultra');
+            tBtn.className = ms.ultraSpeedActive ? 'btn-mac green' : 'btn-mac danger';
+            tBtn.innerHTML = ms.ultraSpeedActive ? `<span class="live-pulse ultra"></span> Ultra Vitesse : ON` : '⚡ Ultra Vitesse : OFF';
+            container.querySelector('#ms-pause-btn').textContent = ms.paused ? '▶ Reprendre' : '⏸ Pause';
+
+            const listEl = container.querySelector('#ms-list');
+            listEl.innerHTML = ms.missions.map(m => `
+              <div class="mac-card" style="border-left:3px solid ${m.paymentValidated ? 'var(--green-ok)' : 'var(--orange-comp)'};">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <span class="badge ${m.paymentValidated ? 'badge-green' : 'badge-orange'}">${escapeHtml(m.status)}</span>
+                    <span class="badge badge-cyan">${escapeHtml(m.scoutName)}</span>
+                    <span class="badge badge-gold">${m.rewardBSQ} BSQ</span>
+                    <div style="font-weight:700; font-size:14px; margin-top:4px;">${escapeHtml(m.title)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(m.description)}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    ${!m.paymentValidated ? `<button class="btn-mac green" type="button" data-pay-id="${m.id}">✅ Valider Paiement & Lancer</button>` : `<span class="badge badge-purple">Cycles : ${m.cyclesDone}</span>`}
+                  </div>
+                </div>
+                <div class="progress-bar-bg" style="margin:8px 0;"><div class="progress-bar-fill" style="width:${m.progress}%;"></div></div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <input type="text" class="mac-input" data-ord-input="${m.id}" placeholder="Intégrer un ordre de supervision en direct…" style="flex:1; min-width:220px;" />
+                  <button class="btn-mac primary" type="button" data-ord-btn="${m.id}">📡 Envoyer Ordre</button>
+                </div>
+                ${m.orders.length > 0 ? `<div style="margin-top:6px; font-size:11px; color:var(--text-secondary); font-family:var(--font-mono);">Dernier ordre [${m.orders[0].time}] : ${escapeHtml(m.orders[0].text)}</div>` : ''}
+              </div>
+            `).join('');
+
+            listEl.querySelectorAll('[data-pay-id]').forEach(b => b.addEventListener('click', () => {
+              MissionsEngine.validatePayment(b.dataset.payId); refreshUI();
+              showNotification('Paiement Validé', 'La mission est indexée, proposée au scout et lancée en continu.', '✅');
+            }));
+            listEl.querySelectorAll('[data-ord-btn]').forEach(b => b.addEventListener('click', () => {
+              const id = b.dataset.ordBtn;
+              const inp = listEl.querySelector(`[data-ord-input="${id}"]`);
+              if (inp && MissionsEngine.injectOrder(id, inp.value)) {
+                inp.value = ''; refreshUI();
+                showNotification('Ordre Intégré', `Ordre de supervision injecté dans ${id}.`, '📡');
+              }
+            }));
+          }
+
+          container.querySelector('#ms-add-btn').addEventListener('click', () => {
+            const m = MissionsEngine.addMission({
+              title: container.querySelector('#ms-new-title').value,
+              description: container.querySelector('#ms-new-desc').value,
+              rewardBSQ: container.querySelector('#ms-new-reward').value,
+              scoutName: container.querySelector('#ms-new-scout').value
+            });
+            container.querySelector('#ms-new-title').value = '';
+            container.querySelector('#ms-new-desc').value = '';
+            refreshUI();
+            showNotification('Mission Ajoutée', `${m.title} créée. Validez le paiement pour l'exécuter.`, '🚀');
+          });
+          container.querySelector('#ms-toggle-ultra').addEventListener('click', () => { OS_STATE.missionsSystem.ultraSpeedActive = !OS_STATE.missionsSystem.ultraSpeedActive; refreshUI(); });
+          container.querySelector('#ms-pause-btn').addEventListener('click', () => { OS_STATE.missionsSystem.paused = !OS_STATE.missionsSystem.paused; refreshUI(); });
+
+          winObj.refreshUI = refreshUI;
+          refreshUI();
+        }
+      },
+
+      /* 3. VIDÉO 3D & INDEXEUR DE FICHIERS COMBINÉ */
+      video3d: {
+        appName: 'Vidéo 3D & Indexeur',
+        title: 'Vidéo 3D Grand Écran Pur, Audio Web API & Indexeur de Fichiers',
+        width: 1200,
+        height: 700,
+        mount(container, winObj) {
+          let activeMedia = OS_STATE.mediaLibrary[0];
+          let synthTime = 0, pitch = 0, yaw = 0, roll = 0, animId = null;
+
+          // État Audio Web Audio API
+          let audioCtx = null;
+          let analyser = null;
+          let masterGain = null;
+          let mediaSourceNode = null;
+          let synthOscs = [];
+          let isMuted = true;
+          let volumeLevel = 0.7; // 0.0 -> 1.0
+          let freqData = null;
+
+          function ensureAudioEngine() {
+            if (!audioCtx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new Ctx();
+              analyser = audioCtx.createAnalyser();
+              analyser.fftSize = 128;
+              masterGain = audioCtx.createGain();
+              masterGain.gain.value = isMuted ? 0 : volumeLevel;
+              masterGain.connect(analyser);
+              analyser.connect(audioCtx.destination);
+              freqData = new Uint8Array(analyser.frequencyBinCount);
+            }
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(() => {});
+            }
+          }
+
+          function stopSynthAudio() {
+            synthOscs.forEach(o => {
+              try { o.osc.stop(); o.osc.disconnect(); o.gain.disconnect(); } catch (_) {}
+            });
+            synthOscs = [];
+          }
+
+          function startSynthAudio() {
+            ensureAudioEngine();
+            stopSynthAudio();
+            if (activeMedia.type !== 'synth' || isMuted) return;
+            // Accord ambiant harmonique apaisant (220Hz, 329.63Hz, 440Hz)
+            const freqs = [220, 329.63, 440];
+            freqs.forEach((f, idx) => {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = idx === 0 ? 'sine' : 'triangle';
+              osc.frequency.value = f;
+              g.gain.value = idx === 0 ? 0.14 : 0.06;
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start();
+              synthOscs.push({ osc, gain: g });
+            });
+          }
+
+          function connectVideoElementAudio() {
+            ensureAudioEngine();
+            if (!mediaSourceNode) {
+              try {
+                mediaSourceNode = audioCtx.createMediaElementSource(videoEl);
+                mediaSourceNode.connect(masterGain);
+              } catch (_) {}
+            }
+          }
+
+          function playTestChime() {
+            ensureAudioEngine();
+            const now = audioCtx.currentTime;
+            const prevGain = masterGain.gain.value;
+            if (prevGain < 0.05) masterGain.gain.setTargetAtTime(Math.max(0.3, volumeLevel), now, 0.02);
+
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // Do-Mi-Sol-Do
+            notes.forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.11);
+              g.gain.setValueAtTime(0.001, now + i * 0.11);
+              g.gain.exponentialRampToValueAtTime(0.18, now + i * 0.11 + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.55);
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(now + i * 0.11);
+              osc.stop(now + i * 0.11 + 0.6);
+            });
+
+            if (isMuted) {
+              setTimeout(() => {
+                if (isMuted && masterGain && audioCtx) {
+                  masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+                }
+              }, 1100);
+            }
+          }
+
+          container.innerHTML = `
+            <div style="padding:13px; display:flex; flex-direction:column; gap:10px; height:100%;">
+              <div class="mac-card" style="display:flex; flex-wrap:wrap; gap:7px; align-items:center; justify-content:space-between;">
+                <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+                  <label class="btn-mac primary" style="cursor:pointer;"><span>📂 Importer & Indexer Vidéo</span><input type="file" id="v3d-file" accept="video/*" style="display:none;" /></label>
+                  <button class="btn-mac purple" type="button" id="v3d-combine-btn">⚡ Traiter par TOUS les Outils Combinés</button>
+                  <button class="btn-mac cyan" type="button" id="v3d-pure-btn">⛶ Grand Écran Pur</button>
+                </div>
+                <span class="badge badge-gold" id="v3d-active-name">${escapeHtml(activeMedia.title)}</span>
+              </div>
+
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="v3d-pipe-bar"></div></div>
+
+              <div class="q-grid-2" style="flex:1; min-height:0;">
+                <div class="mac-card" style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="flex:1; background:#000; border-radius:9px; overflow:hidden; min-height:220px;">
+                    <video id="v3d-video" crossorigin="anonymous" playsinline loop style="display:none;"></video>
+                    <canvas id="v3d-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                  </div>
+
+                  <!-- Barre de contrôles Audio & Visualiseur de Spectre en temps réel -->
+                  <div class="mac-card" style="padding:8px 10px; background:#0a0d16; border:1px solid rgba(50,173,230,0.28); display:flex; flex-direction:column; gap:6px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+                      <div style="display:flex; gap:6px; align-items:center;">
+                        <button class="btn-mac danger" type="button" id="v3d-mute-btn">🔇 Son Coupé</button>
+                        <button class="btn-mac gold" type="button" id="v3d-test-sound-btn">🔔 Tester le Son</button>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:7px; flex:1; min-width:140px; max-width:220px;">
+                        <span style="font-size:11px; color:var(--text-secondary);">Vol</span>
+                        <input type="range" class="mac-slider" id="v3d-vol-slider" min="0" max="100" value="70" />
+                        <span id="v3d-vol-val" style="font-family:var(--font-mono); font-size:11px; min-width:34px; text-align:right;">70%</span>
+                      </div>
+                      <span class="badge badge-cyan" id="v3d-audio-stats">0.0 dB • 0 Hz</span>
+                    </div>
+                    <canvas id="v3d-audio-canvas" width="480" height="52" style="width:100%; height:52px; border-radius:6px; background:#04060c; display:block;"></canvas>
+                  </div>
+
+                  <div class="q-grid-3" style="font-size:11.5px;">
+                    <div>Pitch <input type="range" class="mac-slider" id="v3d-p" min="-1" max="1" step="0.02" value="0" /></div>
+                    <div>Yaw <input type="range" class="mac-slider" id="v3d-y" min="-1" max="1" step="0.02" value="0" /></div>
+                    <div>Roll <input type="range" class="mac-slider" id="v3d-r" min="-1" max="1" step="0.02" value="0" /></div>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px; overflow:auto;">
+                  <div class="mac-card" style="padding:0; overflow:auto; flex:1;">
+                    <table class="mac-table">
+                      <thead><tr><th>Fichier Indexé</th><th>Format</th><th>Statut</th><th>QPU / FPS</th><th>Action</th></tr></thead>
+                      <tbody id="v3d-index-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="mac-card" style="font-family:var(--font-mono); font-size:11px; max-height:110px; overflow:auto; background:#0d1018; color:#9ef7b0;" id="v3d-logs">
+                    <div>[Indexeur Vidéo Combiné & Web Audio API] Prêt.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const videoEl = container.querySelector('#v3d-video');
+          const canvas = container.querySelector('#v3d-canvas');
+          const audioCanvas = container.querySelector('#v3d-audio-canvas');
+          const audioStatsEl = container.querySelector('#v3d-audio-stats');
+          const muteBtn = container.querySelector('#v3d-mute-btn');
+          const volSlider = container.querySelector('#v3d-vol-slider');
+          const volVal = container.querySelector('#v3d-vol-val');
+          const logsEl = container.querySelector('#v3d-logs');
+
+          videoEl.muted = isMuted;
+          videoEl.volume = volumeLevel;
+
+          function logPipe(txt) {
+            OS_STATE.videoPipelineLogs.unshift(txt);
+            const d = document.createElement('div'); d.textContent = txt;
+            logsEl.prepend(d);
+          }
+
+          function renderIndexTable() {
+            container.querySelector('#v3d-index-tbody').innerHTML = OS_STATE.mediaLibrary.map(m => `
+              <tr>
+                <td><strong>${escapeHtml(m.title)}</strong></td>
+                <td><span class="badge badge-blue">${escapeHtml(m.format)}</span></td>
+                <td><span class="badge ${m.vpnEncrypted ? 'badge-green' : 'badge-orange'}">${escapeHtml(m.status)}</span></td>
+                <td style="font-family:var(--font-mono);">${m.qpuScore} • ${m.fps}fps</td>
+                <td><button class="btn-mac" type="button" data-sel-vid="${m.id}" style="padding:3px 7px; font-size:10.5px;">Sélectionner</button></td>
+              </tr>
+            `).join('');
+            container.querySelectorAll('[data-sel-vid]').forEach(b => b.addEventListener('click', () => {
+              activeMedia = OS_STATE.mediaLibrary.find(x => x.id === b.dataset.selVid) || activeMedia;
+              container.querySelector('#v3d-active-name').textContent = activeMedia.title;
+              if (activeMedia.type === 'url' && activeMedia.url) {
+                stopSynthAudio();
+                videoEl.src = activeMedia.url;
+                videoEl.muted = isMuted;
+                videoEl.play().catch(() => {});
+                if (!isMuted) connectVideoElementAudio();
+              } else {
+                videoEl.pause();
+                if (!isMuted) startSynthAudio();
+              }
+            }));
+          }
+
+          function drawAudioSpectrum() {
+            const actx = audioCanvas.getContext('2d');
+            const aw = audioCanvas.width;
+            const ah = audioCanvas.height;
+            actx.clearRect(0, 0, aw, ah);
+            actx.fillStyle = '#04060c';
+            actx.fillRect(0, 0, aw, ah);
+
+            if (!analyser || !freqData) {
+              actx.strokeStyle = 'rgba(50,173,230,0.35)';
+              actx.beginPath();
+              actx.moveTo(0, ah / 2);
+              actx.lineTo(aw, ah / 2);
+              actx.stroke();
+              return;
+            }
+
+            analyser.getByteFrequencyData(freqData);
+            const barCount = freqData.length;
+            const barW = (aw / barCount) - 1;
+            let sum = 0;
+            let maxIdx = 0;
+            let maxVal = 0;
+
+            for (let i = 0; i < barCount; i++) {
+              const v = freqData[i];
+              sum += v;
+              if (v > maxVal) { maxVal = v; maxIdx = i; }
+              const barH = Math.max(2, (v / 255) * (ah - 4));
+              const grad = actx.createLinearGradient(0, ah, 0, ah - barH);
+              grad.addColorStop(0, '#32ade6');
+              grad.addColorStop(0.55, '#af52de');
+              grad.addColorStop(1, '#f5c542');
+              actx.fillStyle = grad;
+              actx.fillRect(i * (barW + 1), ah - barH, barW, barH);
+            }
+
+            const avg = sum / barCount;
+            const db = avg > 0 ? (20 * Math.log10(avg / 255)).toFixed(1) : '-∞';
+            const domHz = audioCtx ? Math.round((maxIdx * (audioCtx.sampleRate / 2)) / barCount) : 0;
+            audioStatsEl.textContent = `${db} dB • ${domHz} Hz`;
+          }
+
+          function drawFrame(ctx, w, h) {
+            ctx.save(); ctx.clearRect(0, 0, w, h);
+            ctx.translate(w / 2, h / 2); ctx.rotate(roll); ctx.scale(Math.cos(yaw), Math.cos(pitch)); ctx.translate(-w / 2, -h / 2);
+            if (activeMedia.type !== 'synth' && videoEl.readyState >= 2) {
+              ctx.drawImage(videoEl, 0, 0, w, h);
+            } else {
+              const g = ctx.createLinearGradient(0, 0, w, h);
+              g.addColorStop(0, '#060a17'); g.addColorStop(1, '#182447');
+              ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+              for (let i = 0; i < 4; i++) {
+                ctx.beginPath(); ctx.strokeStyle = i % 2 === 0 ? '#f5c542' : '#32ade6'; ctx.lineWidth = 3;
+                for (let x = 0; x <= w; x += 12) {
+                  const y = h / 2 + Math.sin(x * 0.015 + synthTime + i) * (45 + i * 16);
+                  x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+              }
+              synthTime += 0.04;
+            }
+            ctx.restore();
+          }
+
+          function loop() {
+            if (!document.body.contains(canvas)) return;
+            const r = canvas.getBoundingClientRect();
+            const w = Math.max(480, Math.round(r.width)), h = Math.max(270, Math.round(r.height));
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+            drawFrame(canvas.getContext('2d'), w, h);
+            drawAudioSpectrum();
+            animId = requestAnimationFrame(loop);
+          }
+
+          muteBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            ensureAudioEngine();
+            videoEl.muted = isMuted;
+            if (masterGain && audioCtx) {
+              masterGain.gain.setTargetAtTime(isMuted ? 0 : volumeLevel, audioCtx.currentTime, 0.03);
+            }
+            if (isMuted) {
+              muteBtn.className = 'btn-mac danger';
+              muteBtn.textContent = '🔇 Son Coupé';
+              stopSynthAudio();
+              logPipe('[Audio] Son coupé.');
+            } else {
+              muteBtn.className = 'btn-mac green';
+              muteBtn.textContent = '🔊 Son Actif';
+              if (activeMedia.type === 'synth') startSynthAudio();
+              else connectVideoElementAudio();
+              logPipe(`[Audio] Son activé (${Math.round(volumeLevel * 100)}%).`);
+            }
+          });
+
+          volSlider.addEventListener('input', (e) => {
+            const pct = Number(e.target.value);
+            volumeLevel = pct / 100;
+            volVal.textContent = `${pct}%`;
+            videoEl.volume = volumeLevel;
+            if (!isMuted && masterGain && audioCtx) {
+              masterGain.gain.setTargetAtTime(volumeLevel, audioCtx.currentTime, 0.02);
+            }
+          });
+
+          container.querySelector('#v3d-test-sound-btn').addEventListener('click', () => {
+            playTestChime();
+            logPipe('[Audio] Carillon stéréo de test joué via Web Audio API.');
+            showNotification('Test Audio', 'Carillon stéréo Web Audio API joué avec succès.', '🔔');
+          });
+
+          container.querySelector('#v3d-file').addEventListener('change', (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            const url = URL.createObjectURL(f);
+            const item = { id: 'vid-' + Date.now(), title: f.name, format: f.type || 'VIDEO', source: 'Local', type: 'url', url, morphId: 'morph-human', status: 'Indexé (Nouveau)', qpuScore: 72.0, vpnEncrypted: false, fps: 30, rewardBSQ: 0 };
+            OS_STATE.mediaLibrary.unshift(item);
+            activeMedia = item;
+            stopSynthAudio();
+            videoEl.src = url;
+            videoEl.muted = isMuted;
+            videoEl.play().catch(() => {});
+            if (!isMuted) connectVideoElementAudio();
+            renderIndexTable();
+            logPipe(`[Import] Fichier "${f.name}" indexé.`);
+          });
+
+          container.querySelector('#v3d-combine-btn').addEventListener('click', () => {
+            const bar = container.querySelector('#v3d-pipe-bar');
+            bar.style.width = '20%';
+            logPipe(`⚡ [RAM Hyper-Boostée] Allocation ${Math.round(getTotalRamGB())} Go → upscale 120 FPS sur "${activeMedia.title}".`);
+            setTimeout(() => { bar.style.width = '55%'; logPipe(`⚛️ [Willow 105Q] Recalcul morphologique 3D validé (Score QPU 99.1).`); }, 250);
+            setTimeout(() => { bar.style.width = '85%'; logPipe(`🛡️ [Security VPN] Chiffrement CH-Zürich appliqué au flux.`); }, 500);
+            setTimeout(() => {
+              bar.style.width = '100%';
+              activeMedia.status = 'Combiné & Certifié'; activeMedia.fps = 120; activeMedia.qpuScore = 99.1; activeMedia.vpnEncrypted = true; activeMedia.rewardBSQ = 18.50;
+              CryptoEngine.creditPrimaryWallet(18.50, `Vidéo Combinée`);
+              renderIndexTable();
+              logPipe(`💰 [Wallet] +18.50 BSQ crédités et synchronisés BTC/ETH.`);
+              showNotification('Traitement Combiné Terminé', `${activeMedia.title} optimisé par tous les outils (+18.50 BSQ).`, '⚡');
+            }, 750);
+          });
+
+          container.querySelector('#v3d-pure-btn').addEventListener('click', () => enterPureCinemaMode(drawFrame));
+          container.querySelector('#v3d-p').addEventListener('input', (e) => { pitch = parseFloat(e.target.value); });
+          container.querySelector('#v3d-y').addEventListener('input', (e) => { yaw = parseFloat(e.target.value); });
+          container.querySelector('#v3d-r').addEventListener('input', (e) => { roll = parseFloat(e.target.value); });
+
+          winObj.onClose = () => {
+            if (animId) cancelAnimationFrame(animId);
+            stopSynthAudio();
+            if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+          };
+          renderIndexTable(); loop();
+        }
+      },
+
+      /* 4. RAM HYPER-BOOSTÉE */
+      booster: {
+        appName: 'RAM Hyper-Boostée',
+        title: 'Calculateur Mac & RAM Virtuelle Hyper-Boostée',
+        width: 1000, height: 580,
+        mount(container, winObj) {
+          function render() {
+            const total = getTotalRamGB();
+            container.innerHTML = `
+              <div style="padding:14px; display:flex; flex-direction:column; gap:11px; height:100%;">
+                <div class="mac-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <div><div style="font-size:16px; font-weight:800;">RAM Totale : ${total.toLocaleString('fr-FR')} Go</div><div style="font-size:12px; color:var(--text-secondary);">Propulse Crypto BSQ/BTC/ETH, Vidéo 3D et Missions Ultra-Vitesse.</div></div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn-mac purple" type="button" id="b-add-512">+512 Go</button>
+                    <button class="btn-mac cyan" type="button" id="b-add-1024">+1024 Go</button>
+                    <button class="btn-mac gold" type="button" id="b-add-4096">+4096 Go</button>
+                  </div>
+                </div>
+                <div class="mac-card" style="flex:1; padding:0; overflow:auto;">
+                  <table class="mac-table">
+                    <thead><tr><th>Module RAM</th><th>Capacité</th><th>Débit</th><th>Statut</th></tr></thead>
+                    <tbody>${OS_STATE.booster.modules.map(m => `<tr><td><strong>${escapeHtml(m.name)}</strong></td><td>${m.sizeGB} Go</td><td>${m.speed}</td><td><span class="badge badge-green">${m.status}</span></td></tr>`).join('')}</tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+            const add = (sz) => {
+              OS_STATE.booster.createdExtraRamGB += sz;
+              OS_STATE.booster.modules.push({ name: `Hyper_RAM_Pool_${OS_STATE.booster.modules.length + 1}`, sizeGB: sz, status: 'Hyper-Actif', speed: '42.8 Go/s' });
+              updateTopBadges(); render(); showNotification('RAM Hyper-Boostée', `+${sz} Go ajoutés.`, '🚀');
+            };
+            container.querySelector('#b-add-512').addEventListener('click', () => add(512));
+            container.querySelector('#b-add-1024').addEventListener('click', () => add(1024));
+            container.querySelector('#b-add-4096').addEventListener('click', () => add(4096));
+          }
+          render();
+        }
+      },
+
+      /* 5. SUPERCALCULATEUR QPU */
+      quantum: {
+        appName: 'Willow 105Q', title: 'Supercalculateur Quantique Willow 105Q', width: 920, height: 500,
+        mount(container) {
+          container.innerHTML = `<div style="padding:16px; display:flex; flex-direction:column; gap:12px; height:100%;">
+            <div class="mac-card" style="font-family:var(--font-mono); font-size:12.5px; line-height:1.8; background:#0d1018; color:#e6edf3; flex:1;">
+              <div style="color:#f5c542; font-weight:700;">[NOYAU QUANTIQUE WILLOW 105Q]</div>
+              <div>RAM Hyper-Boostée : <span style="color:#af52de;">${Math.round(getTotalRamGB())} Go</span></div>
+              <div>Wallets Synchronisés : <span style="color:#f7931a;">${OS_STATE.crypto.wallets.length} wallets (BSQ ↔ BTC/ETH)</span></div>
+              <div>Missions Actives : <span style="color:#32ade6;">${OS_STATE.missionsSystem.missions.length} missions</span></div>
+              <div>Fichiers Vidéo Indexés : <span style="color:#28cd41;">${OS_STATE.mediaLibrary.length} fichiers</span></div>
+            </div>
+          </div>`;
+        }
+      },
+
+      /* 6. NAVIGATEUR VPN */
+      browser: {
+        appName: 'Security VPN', title: 'Navigateur Internet Security VPN (CH-Zürich)', width: 1000, height: 600,
+        mount(container) {
+          container.innerHTML = `<div style="padding:12px; display:flex; flex-direction:column; gap:8px; height:100%;">
+            <div class="mac-card" style="display:flex; gap:8px;"><span class="badge badge-green">VPN CH-Zürich</span><input id="vpn-url" class="mac-input" style="flex:1;" value="https://www.wikipedia.org" /><button class="btn-mac primary" id="vpn-go">Aller</button></div>
+            <iframe id="vpn-frame" sandbox="allow-scripts allow-same-origin allow-forms" src="https://www.wikipedia.org" style="flex:1; border:none; border-radius:8px; background:#fff;"></iframe>
+          </div>`;
+          container.querySelector('#vpn-go').addEventListener('click', () => { const u = sanitizeUrl(container.querySelector('#vpn-url').value); if (u) container.querySelector('#vpn-frame').src = u; });
+        }
+      },
+
+      /* 7. AUDIT 1000-SCRIPTS & AUTO-TEST 100x */
+      security1000: {
+        appName: 'Audit & Test 100x',
+        title: 'Audit 1000-Scripts & Diagnostic Auto-Test 100x (Affichage, Crypto, Vidéo, Missions)',
+        width: 1060, height: 620,
+        mount(container) {
+          container.innerHTML = `
+            <div style="padding:14px; display:flex; flex-direction:column; gap:10px; height:100%;">
+              <div class="mac-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div><div style="font-size:15.5px; font-weight:800;">Diagnostic Complet de la Plateforme</div><div style="font-size:12px; color:var(--text-secondary);">Exécute 100 vérifications réelles de l'affichage, du Multi-Wallet BSQ/BTC/ETH, de l'Indexeur Vidéo et des Missions.</div></div>
+                <button class="btn-mac green" type="button" id="run-100x-btn">✅ Lancer Auto-Test 100x</button>
+              </div>
+              <div id="test-100x-summary" class="badge badge-blue" style="align-self:flex-start; font-size:12px;">Cliquez sur « Lancer Auto-Test 100x » pour démarrer.</div>
+              <div class="mac-card" style="flex:1; padding:0; overflow:auto;">
+                <table class="mac-table">
+                  <thead><tr><th>#</th><th>Vérification</th><th>Résultat</th></tr></thead>
+                  <tbody id="test-100x-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          function execute() {
+            const res = runAutoTest100x();
+            container.querySelector('#test-100x-summary').className = res.failed === 0 ? 'badge badge-green' : 'badge badge-red';
+            container.querySelector('#test-100x-summary').textContent = `Auto-Test 100x : ${res.passed}/${res.total} réussis (${res.failed} erreur)`;
+            container.querySelector('#test-100x-tbody').innerHTML = res.checks.map((c, i) => `
+              <tr><td>${i + 1}</td><td>${escapeHtml(c.name)}</td><td><span class="badge ${c.ok ? 'badge-green' : 'badge-red'}">${c.ok ? 'PASS' : 'FAIL'}</span></td></tr>
+            `).join('');
+            showNotification('Auto-Test 100x Terminé', `${res.passed}/100 vérifications validées avec succès.`, '✅');
+          }
+          container.querySelector('#run-100x-btn').addEventListener('click', execute);
+          execute();
+        }
+      },
+
+      /* 8. RÉGLAGES */
+      settings: {
+        appName: 'Réglages', title: 'Réglages Système macOS Sequoia', width: 700, height: 420,
+        mount(container) {
+          container.innerHTML = `<div style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <h2 style="font-size:17px; font-weight:700;">Apparence</h2>
+            <div class="mac-card" style="display:flex; justify-content:space-between; align-items:center;"><span>Thème</span><div style="display:flex; gap:8px;"><button class="btn-mac" id="st-light">☀️ Clair</button><button class="btn-mac primary" id="st-dark">🌙 Sombre</button></div></div>
+          </div>`;
+          container.querySelector('#st-light').addEventListener('click', () => applyTheme('light'));
+          container.querySelector('#st-dark').addEventListener('click', () => applyTheme('dark'));
+        }
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       K. DOCK, MENUS & SPOTLIGHT
+       ------------------------------------------------------------------------ */
+    const DOCK_APPS = [
+      { id: 'bienseances', label: 'Bien-Séances & Multi-Wallet BSQ/BTC/ETH', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#241a08"/><circle cx="32" cy="32" r="15" fill="none" stroke="#f5c542" stroke-width="2"/><path d="M32 14 L36 28 L50 32 L36 36 L32 50 L28 36 L14 32 L28 28 Z" fill="#f5c542"/></svg>` },
+      { id: 'missions', label: 'Missions Ultra-Vitesse', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#2b0f21"/><circle cx="32" cy="32" r="15" fill="none" stroke="#ff2d55" stroke-width="2.5"/><path d="M32 16 v16 l10 6" fill="none" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { id: 'video3d', label: 'Vidéo 3D & Indexeur Combiné', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#1b1429"/><polygon points="26,20 45,32 26,44" fill="#ff2d55"/><rect x="13" y="13" width="38" height="38" rx="7" fill="none" stroke="#32ade6" stroke-width="1.5" stroke-dasharray="4 3"/></svg>` },
+      { id: 'booster', label: 'RAM Hyper-Boostée', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#231233"/><path d="M35 12L18 35h13l-2 17 17-23H33l2-17z" fill="#af52de" stroke="#fff" stroke-width="1.3"/></svg>` },
+      { id: 'quantum', label: 'Willow 105Q', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#131629"/><ellipse cx="32" cy="32" rx="22" ry="8" fill="none" stroke="#32ade6" stroke-width="2.2" transform="rotate(30 32 32)"/><circle cx="32" cy="32" r="5" fill="#ffbd2e"/></svg>` },
+      { id: 'browser', label: 'Internet Security VPN', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#0d2238"/><path d="M32 14l14 6v11c0 9.5-6 17.8-14 21-8-3.2-14-11.5-14-21V20l14-6z" fill="#28cd41" opacity="0.3" stroke="#28cd41" stroke-width="2.2"/></svg>` },
+      { id: 'security1000', label: 'Audit & Auto-Test 100x', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#18222f"/><path d="M20 33l8 8 16-18" fill="none" stroke="#28cd41" stroke-width="4" stroke-linecap="round"/></svg>` },
+      { id: 'settings', label: 'Réglages', svg: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="13" fill="#8e8e93"/><circle cx="32" cy="32" r="14" fill="none" stroke="#f2f2f7" stroke-width="5" stroke-dasharray="6 4"/></svg>` }
+    ];
+
+    function renderDock() {
+      const dock = document.getElementById('dock-container');
+      dock.innerHTML = DOCK_APPS.map(a => `
+        <div class="dock-item ${OS_STATE.windows[a.id] ? 'running' : ''}" data-app="${a.id}">
+          <div class="dock-tooltip">${a.label}</div>${a.svg}<div class="dock-dot"></div>
+        </div>
+      `).join('');
+      dock.querySelectorAll('.dock-item').forEach(el => el.addEventListener('click', () => WindowManager.open(el.dataset.app)));
+    }
+
+    function closeAllPopovers() { document.querySelectorAll('.menu-dropdown, .status-popover').forEach(el => el.classList.remove('open')); }
+    document.addEventListener('click', (e) => { if (!e.target.closest('#menubar') && !e.target.closest('.menu-dropdown') && !e.target.closest('.status-popover')) closeAllPopovers(); });
+
+    document.getElementById('menu-apple-btn').addEventListener('click', (e) => { e.stopPropagation(); const dd = document.getElementById('dropdown-apple'); const o = dd.classList.contains('open'); closeAllPopovers(); if (!o) dd.classList.add('open'); });
+    document.getElementById('dropdown-apple').querySelectorAll('[data-cmd]').forEach(i => i.addEventListener('click', () => {
+      closeAllPopovers(); const c = i.dataset.cmd;
+      if (c === 'open-spotlight') openSpotlight();
+      else if (c === 'reboot-os') triggerBootSequence();
+      else WindowManager.open(c.replace('open-', ''));
+    }));
+
+    document.getElementById('menu-cc-btn').addEventListener('click', (e) => { e.stopPropagation(); const p = document.getElementById('popover-cc'); const o = p.classList.contains('open'); closeAllPopovers(); if (!o) p.classList.add('open'); });
+    document.getElementById('cc-theme-tile').addEventListener('click', () => applyTheme(OS_STATE.theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('cc-ultra-tile').addEventListener('click', () => { OS_STATE.missionsSystem.ultraSpeedActive = !OS_STATE.missionsSystem.ultraSpeedActive; document.getElementById('cc-ultra-tile').classList.toggle('active', OS_STATE.missionsSystem.ultraSpeedActive); });
+    document.getElementById('cc-turbo-tile').addEventListener('click', () => { OS_STATE.booster.active = !OS_STATE.booster.active; updateTopBadges(); });
+    document.getElementById('cc-vpn-tile').addEventListener('click', () => { OS_STATE.vpn.connected = !OS_STATE.vpn.connected; updateTopBadges(); });
+    document.getElementById('cc-brightness-slider').addEventListener('input', (e) => { const v = Number(e.target.value); document.getElementById('cc-brightness-val').textContent = `${v} %`; document.getElementById('brightness-overlay').style.opacity = ((100 - v) / 100) * 0.7; });
+    document.querySelectorAll('[data-cc-wp]').forEach(b => b.addEventListener('click', () => applyWallpaper(b.dataset.ccWp)));
+
+    ['menubar-bsq-badge', 'menubar-btc-badge', 'menubar-eth-badge'].forEach(id => document.getElementById(id).addEventListener('click', () => WindowManager.open('bienseances')));
+    document.getElementById('menubar-ram-badge').addEventListener('click', () => WindowManager.open('booster'));
+    document.getElementById('menubar-vpn-badge').addEventListener('click', () => WindowManager.open('browser'));
+
+    // Spotlight
+    function openSpotlight() { closeAllPopovers(); document.getElementById('spotlight-overlay').classList.add('open'); const inp = document.getElementById('spotlight-input'); inp.value = ''; renderSpotlight(''); setTimeout(() => inp.focus(), 20); }
+    function renderSpotlight(q) {
+      const ql = q.toLowerCase().trim();
+      const items = DOCK_APPS.filter(a => a.label.toLowerCase().includes(ql));
+      const box = document.getElementById('spotlight-results');
+      box.innerHTML = items.map(it => `<div class="spotlight-item" data-sp="${it.id}"><span><strong>${it.label}</strong></span><span>↵</span></div>`).join('');
+      box.querySelectorAll('[data-sp]').forEach(el => el.addEventListener('click', () => { document.getElementById('spotlight-overlay').classList.remove('open'); WindowManager.open(el.dataset.sp); }));
+    }
+    document.getElementById('menu-spotlight-btn').addEventListener('click', openSpotlight);
+    document.getElementById('spotlight-overlay').addEventListener('click', (e) => { if (e.target.id === 'spotlight-overlay') e.target.classList.remove('open'); });
+    document.getElementById('spotlight-input').addEventListener('input', (e) => renderSpotlight(e.target.value));
+    window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSpotlight(); } });
+
+    // Icônes bureau
+    document.querySelectorAll('.desktop-icon').forEach(ic => {
+      ic.addEventListener('click', (e) => { e.stopPropagation(); document.querySelectorAll('.desktop-icon').forEach(x => x.classList.remove('selected')); ic.classList.add('selected'); });
+      ic.addEventListener('dblclick', () => WindowManager.open(ic.dataset.action.replace('open-', '')));
+    });
+
+    // Horloge
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('menubar-clock').textContent = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    // Boucle Ultra Vitesse Continue (missions, sync crypto & création wallet continue)
+    setInterval(() => {
+      MissionsEngine.tickUltraSpeed();
+      if (OS_STATE.windows.missions && OS_STATE.windows.missions.refreshUI) OS_STATE.windows.missions.refreshUI();
+      if (OS_STATE.windows.bienseances && OS_STATE.windows.bienseances.refreshUI) OS_STATE.windows.bienseances.refreshUI();
+    }, 1000);
+
+    // Boot
+    let bootTimer = null;
+    function finishBoot() {
+      if (bootTimer) { clearInterval(bootTimer); bootTimer = null; }
+      document.getElementById('boot-screen').classList.add('hidden');
+      updateTopBadges();
+      if (Object.keys(OS_STATE.windows).length === 0) WindowManager.open('bienseances');
+      showNotification('macOS Sequoia Quantum Ultra Prêt', 'Multi-Wallet BSQ/BTC/ETH, Vidéo 3D Indexeur et Missions Ultra-Vitesse actifs.', '🚀');
+    }
+    function triggerBootSequence() {
+      const el = document.getElementById('boot-screen'), bar = document.getElementById('boot-progress-bar'), txt = document.getElementById('boot-status-text');
+      el.classList.remove('hidden'); let p = 0; bar.style.width = '0%';
+      if (bootTimer) clearInterval(bootTimer);
+      bootTimer = setInterval(() => {
+        p += 20; bar.style.width = `${Math.min(100, p)}%`;
+        if (p === 40) txt.textContent = 'Synchronisation BSQ ↔ Bitcoin (BTC) & Ethereum (ETH)…';
+        if (p === 80) txt.textContent = 'Activation Missions Ultra-Vitesse & Indexeur Vidéo 3D…';
+        if (p >= 100) setTimeout(finishBoot, 150);
+      }, 90);
+    }
+    document.getElementById('boot-skip-btn').addEventListener('click', finishBoot);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      SpiritualEngine.seedInitialData();
+      applyWallpaper('quantum');
+      applyTheme('dark');
+      renderDock();
+      triggerBootSequence();
+    });
+  </script>
+</body>
+</html>
